@@ -70,7 +70,7 @@ export function Chip({ children, dark = false }: { children: React.ReactNode; da
 export function Eyebrow({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] ${
+      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[15px] font-medium ${
         dark ? "bg-white/10 text-white/80" : "bg-white text-ink-2 ring-1 ring-line"
       }`}
     >
@@ -115,6 +115,12 @@ export function SocialIcon({ name, className = "size-[18px]" }: { name: string; 
       return (
         <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
           <path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.5l11.2 14.5Z" />
+        </svg>
+      );
+    case "Snapchat":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+          <path d="M12 2.5c2.9 0 5.1 2.2 5.1 5.3v2.3c.5.2 1-.1 1.5-.2.6-.1 1 .5.6 1-.5.5-1.6.8-2.1 1.1.3 1.6 1.8 3.4 3.6 3.9.4.1.4.6.1.8-.7.4-1.6.5-2.3.7-.2.4-.1 1.1-.6 1.2-.8.1-1.7-.3-2.6.1-1 .4-1.7 1.6-3.3 1.6s-2.3-1.2-3.3-1.6c-.9-.4-1.8 0-2.6-.1-.5-.1-.4-.8-.6-1.2-.7-.2-1.6-.3-2.3-.7-.3-.2-.3-.7.1-.8 1.8-.5 3.3-2.3 3.6-3.9-.5-.3-1.6-.6-2.1-1.1-.4-.5 0-1.1.6-1 .5.1 1 .4 1.5.2V7.8c0-3.1 2.2-5.3 5.1-5.3Z" />
         </svg>
       );
     default:

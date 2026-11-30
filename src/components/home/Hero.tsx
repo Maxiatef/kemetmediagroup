@@ -26,7 +26,7 @@ function Letters({ chars, delay }: { chars: string[]; delay: number }) {
   );
 }
 
-/** Soft glass composition — pure CSS, light and calm. */
+/** Soft glass composition, pure CSS, light and calm. */
 function GlassScene({ progress }: { progress: ReturnType<typeof useScroll>["scrollYProgress"] }) {
   const r1 = useTransform(progress, [0, 1], [0, 40]);
   const r2 = useTransform(progress, [0, 1], [0, -60]);
@@ -44,7 +44,7 @@ function GlassScene({ progress }: { progress: ReturnType<typeof useScroll>["scro
       <motion.div
         animate={{ y: [0, -14, 0] }}
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute right-[14%] top-[22%] aspect-square w-[24%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffb489,#ff5b14_55%,#c73d00)] shadow-[0_40px_90px_rgba(255,91,20,0.35)]"
+        className="absolute right-[14%] top-[22%] aspect-square w-[24%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,#d3d5d9_40%,#8a8d93_80%,#5f6268)] shadow-[0_40px_90px_rgba(0,0,0,0.22)]"
       />
       <motion.div
         animate={{ y: [0, 10, 0] }}
@@ -71,7 +71,7 @@ export default function Hero() {
         <motion.h1
           style={{ y: titleY, opacity: titleO }}
           aria-label="AI-Powered Marketing"
-          className="display text-[clamp(3.2rem,12.6vw,12.5rem)] leading-[0.86]"
+          className="display text-[clamp(2.4rem,6.2vw,6rem)] leading-[0.92]"
         >
           <Letters chars={line1} delay={0.1} />
           <span className="flex items-end justify-between gap-6">
@@ -80,9 +80,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease, delay: 1 }}
-              className="mb-[1.2vw] hidden max-w-[17rem] text-[15px] font-normal leading-snug tracking-normal text-ink-2 lg:block"
+              className="mb-[0.9vw] hidden max-w-[32rem] text-[clamp(1.45rem,2.35vw,2.25rem)] font-normal leading-[1.35] tracking-[-0.01em] text-ink-2 lg:block"
             >
-              Data-driven marketing that scales your business — not a prediction.
+              Data-driven marketing that scales your business. Not a prediction.
             </motion.span>
           </span>
         </motion.h1>

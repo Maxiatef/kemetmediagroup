@@ -18,9 +18,9 @@ export default function ParallaxImage({
   const y = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
   const clip = useTransform(scrollYProgress, [0, 0.35], ["inset(8% 6% 8% 6% round 36px)", "inset(0% 0% 0% 0% round 36px)"]);
   return (
-    <motion.div ref={ref} style={{ clipPath: clip }} className={`relative overflow-hidden bg-[#d9d9d6] ${className}`}>
+    <motion.div ref={ref} style={{ clipPath: clip }} className={`group relative overflow-hidden bg-[#d9d9d6] ${className}`}>
       <motion.div style={{ y }} className="absolute -inset-y-[12%] inset-x-0">
-        <Image src={src} alt={alt} fill sizes="100vw" className="object-cover" />
+        <Image src={src} alt={alt} fill sizes="100vw" className="mono object-cover" />
       </motion.div>
     </motion.div>
   );

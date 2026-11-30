@@ -8,8 +8,8 @@
   --color-mute: #7a7a78;
   --color-line: #e2e2df;
   --color-chip: #ececea;
-  --color-accent: #ff5b14;
-  --color-accent-2: #ff8a3d;
+  --color-accent: #8a8d93;
+  --color-accent-2: #c9cbcf;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
@@ -73,10 +73,34 @@ html.lenis body {
   font-size: clamp(2.25rem, 5.2vw, 4.75rem);
 }
 
+@layer components {
+/* Supporting line under a section title: smaller than the title */
+.h2-sub {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  color: var(--color-ink-2);
+}
+
 .eyebrow {
-  font-size: 0.8125rem;
-  letter-spacing: 0.02em;
-  color: var(--color-mute);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 3.9vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+}
+
+/* Scroll-reveal paragraphs: airy body font, regular weight */
+.scrub {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.38;
+  font-size: clamp(1.35rem, 2.3vw, 2.25rem);
+}
 }
 
 .grid-bg {
@@ -103,4 +127,13 @@ html.lenis body {
 
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
+}
+
+/* Project imagery: silver-grey to match the site, real color on hover */
+.mono {
+  filter: grayscale(1) contrast(1.04);
+  transition: filter 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.group:hover .mono {
+  filter: grayscale(0) contrast(1);
 }

@@ -15,8 +15,8 @@ const display = Inter_Tight({
 
 export const metadata: Metadata = {
   title: {
-    default: "Kemet Marketing Solutions — AI-Powered Marketing Agency",
-    template: "%s — Kemet Marketing Solutions",
+    default: "Kemet Marketing Solutions | AI-Powered Marketing Agency",
+    template: "%s | Kemet Marketing Solutions",
   },
   description:
     "Tailored AI-powered marketing solutions for a smarter, stronger brand. Strategy, media buying, branding and SEO across the USA and the Gulf.",

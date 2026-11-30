@@ -6,7 +6,8 @@ import PageHeader from "@/components/PageHeader";
 import ProcessCards from "@/components/ProcessCards";
 import ParallaxImage from "@/components/ParallaxImage";
 import { Reveal, WordReveal } from "@/components/motion";
-import { Arrow, Chip, PillButton } from "@/components/ui";
+import { Arrow, PillButton } from "@/components/ui";
+import TagChip from "@/components/TagChip";
 import { services } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -33,7 +34,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="container-x">
         <Reveal className="mb-6 flex flex-wrap gap-2">
           {s.tags.map((t) => (
-            <Chip key={t}>{t}</Chip>
+            <TagChip key={t} label={t} />
           ))}
         </Reveal>
         <ParallaxImage src={s.image} alt={s.title} />
@@ -42,7 +43,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="container-x grid gap-12 py-28 sm:py-36 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <p className="eyebrow mb-4">What&apos;s included</p>
-          <WordReveal text="Everything you need, one team." className="h2 max-w-[12ch]" />
+          <WordReveal text="Everything you need, one team." className="h2-sub max-w-[24ch]" />
         </div>
         <ul className="border-t border-line">
           {s.bullets.map((b, k) => (

@@ -7,6 +7,7 @@ import { useRef } from "react";
 import { useLenis } from "lenis/react";
 import { contact, nav, services, socials } from "@/lib/data";
 import { Arrow, SocialIcon } from "./ui";
+import OfficeFlags from "./Flags";
 
 export default function Footer() {
   const lenis = useLenis();
@@ -27,26 +28,26 @@ export default function Footer() {
           aria-label="Start a project with Kemet"
           className="group relative block overflow-hidden border-b border-white/10 py-20 grid-bg-dark sm:py-28"
         >
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60%] w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/25 blur-[120px]" />
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60%] w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/10 blur-[120px]" />
           <div className="relative flex items-center justify-center gap-[2.5vw] px-4">
-            <motion.span style={{ x: leftX }} className="display text-[clamp(3.5rem,13vw,13rem)] uppercase">
+            <motion.span style={{ x: leftX }} className="display text-[clamp(2.75rem,8vw,7.5rem)] uppercase">
               Let&apos;s
             </motion.span>
             <motion.span
               style={{ rotate, scale }}
-              className="grid aspect-square w-[clamp(3.5rem,11vw,10.5rem)] shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-500 group-hover:bg-accent group-hover:text-white"
+              className="grid aspect-square w-[clamp(2.75rem,6.8vw,6.5rem)] shrink-0 place-items-center rounded-full bg-white text-ink transition-colors duration-500 group-hover:bg-accent-2 group-hover:text-ink"
             >
               <Arrow className="w-[42%] transition-transform duration-500 group-hover:rotate-45" />
             </motion.span>
             <motion.span
               style={{ x: rightX, rotate: pillRotate }}
-              className="display rounded-[clamp(14px,2vw,28px)] bg-gradient-to-br from-accent-2 to-accent px-[0.18em] pb-[0.06em] pt-[0.1em] text-[clamp(3.5rem,13vw,13rem)] uppercase shadow-[0_0_60px_rgba(255,91,20,0.45)] ring-1 ring-white/30"
+              className="display rounded-[clamp(14px,2vw,28px)] bg-gradient-to-br from-[#f4f5f6] via-[#c9cbcf] to-[#8a8d93] px-[0.18em] pb-[0.06em] pt-[0.1em] text-[clamp(2.75rem,8vw,7.5rem)] uppercase text-ink shadow-[0_0_60px_rgba(255,255,255,0.18)] ring-1 ring-white/40"
             >
               Work
             </motion.span>
           </div>
           <p className="relative mt-10 text-center text-[15px] text-white/50">
-            It&apos;s all about unique thinking — creativity and quality for complex problems, made simple.
+            It&apos;s all about unique thinking: creativity and quality for complex problems, made simple.
           </p>
         </Link>
 
@@ -102,10 +103,10 @@ export default function Footer() {
           <div className="md:col-span-3">
             <h4 className="text-[15px] font-medium">Contact</h4>
             <div className="mt-5 space-y-3 text-[15px] text-white/55">
-              <a href={`mailto:${contact.email}`} className="block text-white transition-colors hover:text-accent-2">
+              <a href={`mailto:${contact.email}`} className="block text-white transition-colors hover:text-white/60">
                 {contact.email}
               </a>
-              <a href={contact.phoneHref} className="block text-white transition-colors hover:text-accent-2">
+              <a href={contact.phoneHref} className="block text-white transition-colors hover:text-white/60">
                 {contact.phone}
               </a>
               <a href={contact.mapUrl} target="_blank" rel="noreferrer" className="block pt-2 hover:text-white">
@@ -113,7 +114,7 @@ export default function Footer() {
                 <br />
                 {contact.city}
               </a>
-              <p className="pt-2">{contact.offices.join(" · ")}</p>
+              <div className="pt-3"><OfficeFlags dark /></div>
             </div>
           </div>
         </div>

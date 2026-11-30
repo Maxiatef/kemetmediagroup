@@ -112,11 +112,10 @@ export default function Nav() {
                                     className="group flex items-center gap-3 rounded-2xl p-2 transition-colors hover:bg-paper"
                                   >
                                     <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-chip">
-                                      <Image src={s.image} alt="" fill sizes="48px" className="object-cover" />
+                                      <Image src={s.image} alt="" fill sizes="48px" className="mono object-cover" />
                                     </span>
                                     <span className="min-w-0 flex-1">
                                       <span className="block text-[14px] font-medium leading-tight text-ink">{s.label}</span>
-                                      <span className="mt-0.5 block truncate text-[12.5px] text-mute">{s.note}</span>
                                     </span>
                                     <Arrow className="size-3.5 shrink-0 -translate-x-1 text-ink opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                                   </Link>

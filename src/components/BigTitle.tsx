@@ -60,12 +60,12 @@ export default function BigTitle({
   });
 
   return (
-    <div className="overflow-hidden py-6 sm:py-10" aria-label={word}>
+    <div className="overflow-hidden py-6 sm:py-10 [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]" aria-label={word}>
       <motion.div style={{ x }} className="flex w-max items-center whitespace-nowrap will-change-transform" aria-hidden>
         {Array.from({ length: 4 }).map((_, c) => (
           <span key={c} className="flex">
             {Array.from({ length: 2 }).map((_, i) => (
-              <span key={i} className="display flex items-center text-[clamp(4.5rem,14vw,13rem)] leading-none">
+              <span key={i} className="display flex items-center text-[clamp(2.25rem,6vw,5.25rem)] leading-none">
                 {word}
                 <motion.span style={{ rotate: star }} className="inline-flex">
                   <Asterisk />

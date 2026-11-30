@@ -60,7 +60,7 @@ export default function ZoomReel({
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
                 className="absolute inset-0"
               >
-                <Image src={images[idx].src} alt={images[idx].name} fill sizes="100vw" className="object-cover" />
+                <Image src={images[idx].src} alt={images[idx].name} fill sizes="100vw" className="mono object-cover" />
               </motion.div>
             </AnimatePresence>
           </motion.div>

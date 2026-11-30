@@ -52,7 +52,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="container-x py-28 sm:py-36">
         <p className="eyebrow mb-8">The challenge & approach</p>
         <ScrubText
-          className="font-[family-name:var(--font-display)] text-[clamp(1.6rem,3.2vw,3rem)] font-semibold leading-[1.1] tracking-[-0.03em]"
+          className="scrub"
           text={p.body}
         />
       </section>
@@ -92,7 +92,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <section className="container-x grid gap-12 pb-28 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <p className="eyebrow mb-4">Scope</p>
-          <WordReveal text="What we delivered" className="h2" />
+          <WordReveal text="What we delivered" className="h2-sub max-w-[24ch]" />
           <Reveal className="mt-8">
             <PillButton href="/contact">Start a similar project</PillButton>
           </Reveal>
@@ -124,7 +124,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               alt={next.name}
               fill
               sizes="100vw"
-              className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-105"
+              className="mono object-cover group-hover:scale-105"
             />
           </div>
         </Link>

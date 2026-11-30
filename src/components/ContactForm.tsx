@@ -4,7 +4,7 @@ import { useState } from "react";
 import { contact, services } from "@/lib/data";
 import { Arrow } from "./ui";
 
-const budgets = ["< $2k", "$2k – $5k", "$5k – $15k", "$15k +"];
+const budgets = ["< $2k", "$2k to $5k", "$5k to $15k", "$15k +"];
 
 /**
  * No backend yet: submitting opens the visitor's email app with the message filled in.
@@ -86,10 +86,10 @@ export default function ContactForm() {
 
       <button
         type="submit"
-        className="group inline-flex h-14 items-center rounded-full bg-accent p-1 text-white transition-transform active:scale-[0.98]"
+        className="group inline-flex h-14 items-center rounded-full bg-ink p-1 text-white transition-transform active:scale-[0.98]"
       >
         <span className="pl-6 pr-4 text-[16px] font-medium">Send message</span>
-        <span className="grid size-12 place-items-center rounded-full bg-white text-accent transition-transform duration-500 group-hover:rotate-45">
+        <span className="grid size-12 place-items-center rounded-full bg-white text-ink transition-transform duration-500 group-hover:rotate-45">
           <Arrow className="size-5" />
         </span>
       </button>

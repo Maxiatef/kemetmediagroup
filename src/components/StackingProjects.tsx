@@ -26,7 +26,7 @@ function Card({
     <div className="sticky top-0 flex h-[100svh] items-center justify-center">
       <motion.article
         style={{ scale, top: `calc(${i * 22}px)` }}
-        className="relative w-full origin-top overflow-hidden rounded-[28px] bg-[#e6e6e3] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.08)] sm:rounded-[36px] sm:p-2.5"
+        className="group relative w-full origin-top overflow-hidden rounded-[28px] bg-[#e6e6e3] p-2 shadow-[0_30px_80px_rgba(0,0,0,0.08)] sm:rounded-[36px] sm:p-2.5"
       >
         <div className="grid h-[80svh] grid-rows-[1fr_auto] gap-2 md:h-auto md:grid-rows-none md:grid-cols-[1.45fr_1fr] md:aspect-[16/8.2]">
           <div className="relative overflow-hidden rounded-[22px] bg-[#d9d9d6] sm:rounded-[28px]">
@@ -36,7 +36,7 @@ function Card({
                 alt={`${p.name} project`}
                 fill
                 sizes="(min-width: 768px) 60vw, 100vw"
-                className="object-cover"
+                className="mono object-cover"
               />
             </motion.div>
           </div>

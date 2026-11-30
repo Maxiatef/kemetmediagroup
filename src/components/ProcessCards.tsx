@@ -39,7 +39,7 @@ function CtaCard({ progress, total }: { progress: MotionValue<number>; total: nu
   return (
     <motion.article style={{ y, rotate, opacity }} className="flex h-full flex-col rounded-[28px] bg-white p-3 ring-1 ring-line">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-paper grid-bg">
-        <div className="absolute left-1/2 top-1/2 aspect-square w-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffb489,#ff5b14_55%,#c73d00)] shadow-[0_30px_60px_rgba(255,91,20,0.35)]" />
+        <div className="absolute left-1/2 top-1/2 aspect-square w-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffffff,#d3d5d9_40%,#8a8d93_80%,#5f6268)] shadow-[0_30px_60px_rgba(0,0,0,0.22)]" />
       </div>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="mt-4 font-[family-name:var(--font-display)] text-[1.9rem] font-semibold tracking-[-0.03em]">Start your project</h3>
@@ -62,11 +62,11 @@ export default function ProcessCards({ steps, title = "How we work" }: { steps: 
     <section>
       {/* Desktop: pinned, cards rise in one by one */}
       <div ref={ref} className="relative hidden h-[320vh] lg:block">
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+        <div className="sticky top-0 flex h-screen flex-col justify-start overflow-hidden pt-[12vh]">
           <div className="container-x">
-            <div className="mb-10 flex items-end justify-between">
+            <div className="mb-10 flex items-start gap-4">
               <WordReveal text={title} className="h2" />
-              <p className="eyebrow">(Process)</p>
+              <p className="eyebrow mt-2">(Process)</p>
             </div>
             <div className="grid h-[62vh] max-h-[600px] grid-cols-4 gap-4">
               {steps.map((s, i) => (
@@ -80,7 +80,7 @@ export default function ProcessCards({ steps, title = "How we work" }: { steps: 
 
       {/* Mobile / tablet: simple stacked reveal */}
       <div className="container-x py-24 lg:hidden">
-        <WordReveal text={title} className="h2 mb-10" />
+        <div className="mb-10 flex items-start gap-3"><WordReveal text={title} className="h2" /><p className="eyebrow mt-1">(Process)</p></div>
         <div className="grid gap-4 sm:grid-cols-2">
           {steps.map((s) => (
             <motion.article

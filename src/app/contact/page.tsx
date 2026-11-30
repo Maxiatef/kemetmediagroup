@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 import ContactForm from "@/components/ContactForm";
+import Locations from "@/components/Locations";
 import { Reveal } from "@/components/motion";
 import { contact, socials } from "@/lib/data";
 import { SocialIcon } from "@/components/ui";
@@ -20,29 +21,24 @@ export default function ContactPage() {
         <Reveal className="flex flex-col justify-between gap-12 rounded-[32px] bg-white p-8 ring-1 ring-line sm:p-10">
           <div className="space-y-8">
             <div>
-              <p className="eyebrow">Email</p>
-              <a href={`mailto:${contact.email}`} className="mt-2 block font-[family-name:var(--font-display)] text-[clamp(1.25rem,2vw,1.6rem)] font-semibold tracking-[-0.02em] hover:text-accent">
+              <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-mute">Email</p>
+              <a href={`mailto:${contact.email}`} className="mt-2 block break-all font-[family-name:var(--font-display)] text-[clamp(1.05rem,1.5vw,1.3rem)] font-semibold tracking-[-0.02em] hover:text-accent">
                 {contact.email}
               </a>
             </div>
             <div>
-              <p className="eyebrow">Phone</p>
-              <a href={contact.phoneHref} className="mt-2 block font-[family-name:var(--font-display)] text-[clamp(1.25rem,2vw,1.6rem)] font-semibold tracking-[-0.02em] hover:text-accent">
+              <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-mute">Phone</p>
+              <a href={contact.phoneHref} className="mt-2 block font-[family-name:var(--font-display)] text-[clamp(1.05rem,1.5vw,1.3rem)] font-semibold tracking-[-0.02em] hover:text-accent">
                 {contact.phone}
               </a>
             </div>
             <div>
-              <p className="eyebrow">US Office</p>
-              <a href={contact.mapUrl} target="_blank" rel="noreferrer" className="mt-2 block text-[16px] leading-relaxed hover:text-accent">
-                {contact.address}
-                <br />
-                {contact.city}
-              </a>
-              <p className="mt-3 text-[14px] text-mute">Also in {contact.offices.slice(1).join(" & ")}</p>
+              <p className="mb-4 text-[13px] font-medium uppercase tracking-[0.12em] text-mute">Offices</p>
+              <Locations columns={1} />
             </div>
           </div>
           <div>
-            <p className="eyebrow mb-3">Follow</p>
+            <p className="mb-3 text-[13px] font-medium uppercase tracking-[0.12em] text-mute">Follow</p>
             <div className="flex flex-wrap gap-2">
               {socials.map((s) => (
                 <a

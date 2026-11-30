@@ -37,7 +37,7 @@ export default function ServiceList() {
                 </h3>
                 <span
                   className={`grid size-12 shrink-0 place-items-center rounded-full transition-all duration-500 ${
-                    open ? "rotate-45 bg-accent text-white" : "bg-white text-ink ring-1 ring-line"
+                    open ? "rotate-45 bg-ink text-white" : "bg-white text-ink ring-1 ring-line"
                   }`}
                 >
                   <Arrow className="size-4" />

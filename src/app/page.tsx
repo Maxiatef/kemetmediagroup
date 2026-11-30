@@ -25,8 +25,8 @@ export default function Home() {
           </Reveal>
           <div>
             <ScrubText
-              className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.8vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.035em]"
-              text="Kemet Marketing Solutions transforms how businesses in the USA and the Gulf region grow — through data, creativity, and automation. From digital to traditional channels, we blend strategy, technology and human insight to drive measurable results."
+              className="scrub"
+              text="Kemet Marketing Solutions transforms how businesses in the USA and the Gulf region grow through data, creativity, and automation. From digital to traditional channels, we blend strategy, technology and human insight to drive measurable results."
             />
           </div>
         </div>
@@ -39,13 +39,13 @@ export default function Home() {
       {/* NEW (SpartanAI vibe): giant drifting title */}
       <BigTitle word="Our Work" />
 
-      {/* Featured work — stacking cards */}
+      {/* Featured work, stacking cards */}
       <section className="pb-10">
         <div className="container-x flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-4">Featured work · ({projects.length})</p>
             <p className="max-w-md text-[17px] leading-relaxed text-ink-2/80">
-              Excellence in creative work — websites, campaigns and content built for measurable growth.
+              Excellence in creative work: websites, campaigns and content built for measurable growth.
             </p>
           </div>
           <Reveal>
@@ -66,7 +66,7 @@ export default function Home() {
         <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-4">Our expertise, your growth</p>
-            <WordReveal text="The performance marketing savvy" className="h2 max-w-[13ch]" />
+            <WordReveal text="The performance marketing savvy" className="h2-sub max-w-[24ch]" />
           </div>
           <Reveal>
             <PillButton href="/services" variant="light">
@@ -77,7 +77,7 @@ export default function Home() {
         <ServiceList />
       </section>
 
-      {/* Process — rising cards */}
+      {/* Process, rising cards */}
       <ProcessCards steps={process} title="From insight to impact" />
 
       {/* Showreel zoom */}
@@ -91,7 +91,7 @@ export default function Home() {
       <section className="container-x py-28 sm:py-40">
         <div className="mb-14 max-w-3xl">
           <p className="eyebrow mb-4">Why Kemet?</p>
-          <WordReveal text="Built different. Measured always." className="h2" />
+          <WordReveal text="Built different. Measured always." className="h2-sub max-w-[24ch]" />
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           {reasons.map((r, i) => (
@@ -117,7 +117,7 @@ export default function Home() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow mb-4">Common questions</p>
-            <WordReveal text="Everything you need to know." className="h2 max-w-[11ch]" />
+            <WordReveal text="Everything you need to know." className="h2-sub max-w-[24ch]" />
             <Reveal className="mt-8">
               <PillButton href="/contact">Ask us anything</PillButton>
             </Reveal>

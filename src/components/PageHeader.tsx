@@ -14,10 +14,10 @@ export default function PageHeader({ eyebrow, title, lead }: { eyebrow: string; 
           immediate
           delay={0.1}
           text={title}
-          className="display mt-6 max-w-[14ch] text-[clamp(3rem,8.6vw,8.5rem)]"
+          className="display mt-6 max-w-[16ch] text-[clamp(2.4rem,6.2vw,6rem)]"
         />
         {lead && (
-          <Reveal delay={0.4} className="mt-8 max-w-xl text-[clamp(1.05rem,1.4vw,1.25rem)] leading-relaxed text-ink-2/80">
+          <Reveal delay={0.4} className="mt-8 max-w-3xl text-[clamp(1.3rem,2vw,1.875rem)] leading-[1.4] tracking-[-0.01em] text-ink-2">
             {lead}
           </Reveal>
         )}

@@ -7,15 +7,15 @@ import { ease } from "./motion";
 export const faqs = [
   {
     q: "What services does Kemet offer?",
-    a: "Four core services: Marketing Planning & Strategy, Media Buying & Performance Marketing, Branding & Creative Direction, and SEO & Growth Optimization — covering everything from strategy to execution.",
+    a: "Four core services: Marketing Planning & Strategy, Media Buying & Performance Marketing, Branding & Creative Direction, and SEO & Growth Optimization, covering everything from strategy to execution.",
   },
   {
     q: "Which advertising platforms do you work with?",
-    a: "Digital platforms including Meta, Google, TikTok, LinkedIn, YouTube and Snapchat, plus programmatic (display, CTV/OTT, native) and traditional media — TV, radio, outdoor and print.",
+    a: "Digital platforms including Meta, Google, TikTok, LinkedIn, YouTube and Snapchat, plus programmatic (display, CTV/OTT, native) and traditional media: TV, radio, outdoor and print.",
   },
   {
     q: "How do you use AI in our campaigns?",
-    a: "We use AI for audience segmentation, ad optimization and programmatic buying — monitoring delivery in real time to reduce wasted spend and improve results.",
+    a: "We use AI for audience segmentation, ad optimization and programmatic buying, monitoring delivery in real time to reduce wasted spend and improve results.",
   },
   {
     q: "How will we see the results?",
@@ -64,7 +64,7 @@ export default function Faq() {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.5, ease }}
                 >
-                  <p className="max-w-2xl px-6 pb-6 text-[15px] leading-relaxed text-white/65">{f.a}</p>
+                  <p className="max-w-2xl px-6 pb-6 text-[15px] leading-relaxed text-white">{f.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

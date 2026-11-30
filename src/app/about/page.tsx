@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
+import Locations from "@/components/Locations";
 import ScrubText from "@/components/ScrubText";
 import Marquee from "@/components/Marquee";
 import { CountUp, Reveal, WordReveal } from "@/components/motion";
@@ -10,7 +11,7 @@ import { contact, stats, team, values } from "@/lib/data";
 export const metadata: Metadata = { title: "About" };
 
 const timeline = [
-  { year: "2020", title: "Founded in Clovis, California", text: "Started with one purpose — help businesses grow through smarter, data-driven marketing." },
+  { year: "2020", title: "Founded in Clovis, California", text: "Started with one purpose: help businesses grow through smarter, data-driven marketing." },
   { year: "Today", title: "AI-powered 360° firm", text: "Evolved from a boutique agency into an AI-powered, full-service marketing partner." },
   { year: "2025", title: "Expansion to UAE & KSA", text: "Virtual presence and remote expansion across the Gulf region." },
 ];
@@ -21,14 +22,14 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About Kemet"
         title="Reimagining the future of marketing"
-        lead="From California to Dubai, Kemet Marketing Solutions blends artificial intelligence, creativity and strategy to redefine how businesses connect with their audience — and achieve results that matter."
+        lead="From California to Dubai, Kemet Marketing Solutions blends artificial intelligence, creativity and strategy to redefine how businesses connect with their audience, and achieve results that matter."
       />
 
       <section className="container-x py-16 sm:py-24">
         <p className="eyebrow mb-8">How Kemet was born</p>
         <ScrubText
-          className="font-[family-name:var(--font-display)] text-[clamp(1.75rem,3.8vw,3.6rem)] font-semibold leading-[1.08] tracking-[-0.035em]"
-          text="We bring together the innovation and creativity of Silicon Valley with the ambition and growth of Dubai's business landscape — where data, automation and human creativity work together to build global success stories."
+          className="scrub"
+          text="We bring together the innovation and creativity of Silicon Valley with the ambition and growth of Dubai's business landscape, where data, automation and human creativity work together to build global success stories."
         />
       </section>
 
@@ -53,7 +54,7 @@ export default function AboutPage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <p className="eyebrow mb-4">Our values</p>
-            <WordReveal text="What drives us" className="h2" />
+            <WordReveal text="What drives us" className="h2-sub max-w-[24ch]" />
           </div>
           <div className="border-t border-line">
             {values.map((v, i) => (
@@ -78,7 +79,7 @@ export default function AboutPage() {
         <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="eyebrow mb-4">Meet our team</p>
-            <WordReveal text="The minds behind the strategy" className="h2 max-w-[13ch]" />
+            <WordReveal text="The minds behind the strategy" className="h2-sub max-w-[24ch]" />
           </div>
           <Reveal>
             <PillButton href="/contact" variant="light">
@@ -122,13 +123,8 @@ export default function AboutPage() {
             <p className="eyebrow">Global presence. Local insight.</p>
             <p className="display mt-4 text-[clamp(2rem,4.5vw,4rem)]">{contact.offices.join(" · ")}</p>
           </div>
-          <div className="self-end text-[15px] leading-relaxed text-ink-2/80">
-            <p className="font-medium text-ink">US Office</p>
-            <p>
-              {contact.address}
-              <br />
-              {contact.city}
-            </p>
+          <div className="self-end">
+            <Locations />
           </div>
         </Reveal>
       </section>

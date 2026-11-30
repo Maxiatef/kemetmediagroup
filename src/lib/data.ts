@@ -5,8 +5,16 @@ export const contact = {
   address: "777 Minnewawa Ave, Suite 8",
   city: "Clovis, CA 93612, United States",
   mapUrl: "https://maps.app.goo.gl/4r6xZog2PqCbRTdJA",
-  offices: ["United States", "UAE", "Egypt"],
+  offices: ["USA", "KSA", "UAE", "Egypt"],
 };
+
+/** Office list shown on About and Contact. code matches a flag in components/Flags.tsx */
+export const locations = [
+  { code: "USA", label: "US Office", lines: ["777 Minnewawa Ave, Suite 8", "Clovis, CA 93612, United States"], href: "https://maps.app.goo.gl/4r6xZog2PqCbRTdJA" },
+  { code: "EG", label: "Egypt", lines: ["Fifth Settlement (El Tagamoa El Khames)", "New Cairo, Egypt"] },
+  { code: "UAE", label: "UAE", lines: ["United Arab Emirates"] },
+  { code: "KSA", label: "KSA", lines: ["Kingdom of Saudi Arabia"] },
+];
 
 export const socials = [
   { label: "Instagram", short: "IG", href: "https://www.instagram.com/kemetmarketingsolutions" },
@@ -14,6 +22,8 @@ export const socials = [
   { label: "TikTok", short: "TT", href: "https://www.tiktok.com/@kemetmarketingsolutions" },
   { label: "YouTube", short: "YT", href: "https://youtube.com/@kemetmarketing" },
   { label: "X", short: "X", href: "https://x.com/kemetmediagroup" },
+  // TODO: replace "#" with the Snapchat profile link, e.g. https://www.snapchat.com/add/YOUR_USERNAME
+  { label: "Snapchat", short: "SC", href: "#" },
 ];
 
 export const nav = [
@@ -45,7 +55,7 @@ export const services: Service[] = [
     index: "01",
     title: "Marketing Planning & Strategy",
     short: "Every successful campaign starts with a strong plan.",
-    image: "/img/svc-strategy.png",
+    image: "/img/svc-strategy.webp",
     intro:
       "Our Marketing Planning and Strategy service helps businesses understand their market, define their ideal audience, and craft data-driven strategies that lead to measurable growth.",
     tags: ["Strategy", "Brand Identity", "Communication", "Research", "Consultation"],
@@ -65,7 +75,7 @@ export const services: Service[] = [
       },
       {
         title: "Audience Segmentation",
-        text: "Using advanced AI tools, we segment audiences by demographics, behavior, and intent — reaching the right people at the right time.",
+        text: "Using advanced AI tools, we segment audiences by demographics, behavior, and intent, reaching the right people at the right time.",
       },
       {
         title: "Buying Behavior Insights",
@@ -75,11 +85,11 @@ export const services: Service[] = [
     pillars: [
       {
         title: "Market Intelligence",
-        text: "Mapping competitor positioning, pricing, messaging, and channel activity to find where demand exists — and where it's being missed.",
+        text: "Mapping competitor positioning, pricing, messaging, and channel activity to find where demand exists, and where it's being missed.",
       },
       {
         title: "AI-Driven Segmentation",
-        text: "Segments built on behavior, intent, and conversion signals, not assumptions — so you target high-probability buyers.",
+        text: "Segments built on behavior, intent, and conversion signals, not assumptions, so you target high-probability buyers.",
       },
       {
         title: "Data-Driven Decisions",
@@ -92,7 +102,7 @@ export const services: Service[] = [
     index: "02",
     title: "Media Buying & Performance Marketing",
     short: "Your brand, where attention, intent and performance meet.",
-    image: "/img/svc-media.png",
+    image: "/img/svc-media.webp",
     intro:
       "We use AI and automation to evaluate channel performance in real time, select the right placements, and optimize spend for stronger reach, better efficiency, and measurable ROI across digital and traditional media.",
     tags: ["AI Ad Optimization", "Programmatic Buying", "Performance Campaigns", "Multi-Channel", "Budget Efficiency"],
@@ -122,7 +132,7 @@ export const services: Service[] = [
     pillars: [
       {
         title: "Channel Precision",
-        text: "Channels matched to your audience, objectives, and budget — placed where they generate the strongest return.",
+        text: "Channels matched to your audience, objectives, and budget, placed where they generate the strongest return.",
       },
       {
         title: "Always-On Optimization",
@@ -139,7 +149,7 @@ export const services: Service[] = [
     index: "03",
     title: "Branding & Creative Direction",
     short: "Consistent, sharp brand communication at every touchpoint.",
-    image: "/img/svc-branding.png",
+    image: "/img/svc-branding.webp",
     intro:
       "We combine creative concepts, copywriting, design assets, content production, and web experience to help your brand look sharper, communicate clearly, and stay consistent across every touchpoint.",
     tags: ["Creative Direction", "Copywriting", "Social & Print", "Video Production", "Web & UI/UX"],
@@ -173,7 +183,7 @@ export const services: Service[] = [
       },
       {
         title: "Ad & Social Assets",
-        text: "Digital and print assets for ads, social and promotions — always visually consistent.",
+        text: "Digital and print assets for ads, social and promotions, always visually consistent.",
       },
       {
         title: "Content & Video",
@@ -186,9 +196,9 @@ export const services: Service[] = [
     index: "04",
     title: "SEO & Growth Optimization",
     short: "Get discovered, understood, cited and selected.",
-    image: "/img/svc-seo.png",
+    image: "/img/svc-seo.webp",
     intro:
-      "Our SEO, AEO & GEO service improves visibility across search engines, answer engines, and AI-powered platforms — combining technical SEO, keyword strategy, structured content, entity optimization, analytics and conversion improvements.",
+      "Our SEO, AEO & GEO service improves visibility across search engines, answer engines, and AI-powered platforms, combining technical SEO, keyword strategy, structured content, entity optimization, analytics and conversion improvements.",
     tags: ["Technical SEO", "Keyword Mapping", "AEO", "GEO", "Content SEO", "Analytics"],
     bullets: [
       "SEO strategy, keyword research & content SEO",
@@ -255,7 +265,7 @@ export const projects: Project[] = [
     client: "True Care Clinic",
     image: "/img/truecare.png",
     tags: ["Website", "Performance", "SEO"],
-    year: "2025–2026",
+    year: "2025 to 2026",
     platforms: "Meta Ads, Google Ads, WordPress",
     service: "Website, Performance Marketing, SEO",
     headline: "A digital growth funnel for healthcare",
@@ -283,7 +293,7 @@ export const projects: Project[] = [
     client: "SF Shoply",
     image: "/img/sfshoply.png",
     tags: ["Website", "E-commerce"],
-    year: "2025–2026",
+    year: "2025 to 2026",
     platforms: "WordPress",
     service: "Website Design & Development",
     headline: "A digital storefront for a food brand",
@@ -312,11 +322,11 @@ export const projects: Project[] = [
     client: "German Kitchen Studio (GKS)",
     image: "/img/gks.png",
     tags: ["Website", "Social Media"],
-    year: "2024–2025",
+    year: "2024 to 2025",
     platforms: "WordPress, Meta",
     service: "Website Design & Development, Social Media Marketing",
     headline: "A premium digital showroom for interior living",
-    summary: "A refined showroom for kitchens, bathrooms and living — built around booking appointments.",
+    summary: "A refined showroom for kitchens, bathrooms and living, built around booking appointments.",
     body:
       "German Kitchen Studio needed a refined website presenting premium interior solutions with the clarity and elegance expected from the brand. It showcases kitchens, bathrooms, living solutions, fittings and appliances through a polished browsing experience with clear navigation and appointment-focused journeys.",
     deliverables: [
@@ -341,13 +351,13 @@ export const projects: Project[] = [
     client: "Middle East Fiber Cable Manufacturing",
     image: "/img/mefc.webp",
     tags: ["Personal Branding", "Content"],
-    year: "2025–2026",
+    year: "2025 to 2026",
     platforms: "Meta, LinkedIn, Mailchimp",
     service: "Executive Personal Branding, Newsletter & Social Content",
     headline: "Industry authority through strategic content",
     summary: "Executive branding, editorial positioning and a monthly newsletter for an industrial leader.",
     body:
-      "MEFC needed a stronger, more consistent digital voice — one that communicates its expertise, strengthens stakeholder relationships, and positions its leadership in the regional industrial landscape. We built an integrated content strategy combining executive personal branding, editorial positioning, monthly newsletters and ongoing social content.",
+      "MEFC needed a stronger, more consistent digital voice, one that communicates its expertise, strengthens stakeholder relationships, and positions its leadership in the regional industrial landscape. We built an integrated content strategy combining executive personal branding, editorial positioning, monthly newsletters and ongoing social content.",
     deliverables: [
       "CEO LinkedIn Personal Branding",
       "Monthly Newsletter Strategy & Copy",
@@ -371,7 +381,7 @@ export const gallery = [
   { name: "Hero Express Way", type: "Website", image: "/img/heroexp.png" },
   { name: "Luxury Limo OC", type: "Website", image: "/img/limo.png" },
   { name: "Global Nexus Management", type: "Branding", image: "/img/gnm.jpeg" },
-  { name: "Nami — Sushi Bar", type: "Branding", image: "/img/nami.webp" },
+  { name: "Nami Sushi Bar", type: "Branding", image: "/img/nami.webp" },
 ];
 
 export const process = [
@@ -379,27 +389,27 @@ export const process = [
     step: "01",
     title: "Discover",
     text: "Market, competitor and audience analysis to understand exactly where your growth will come from.",
-    image: "/img/svc-strategy.png",
+    image: "/img/svc-strategy.webp",
   },
   {
     step: "02",
     title: "Plan",
-    text: "Positioning, messaging, budget and a channel roadmap — every decision backed by data.",
-    image: "/img/svc-seo.png",
+    text: "Positioning, messaging, budget and a channel roadmap, every decision backed by data.",
+    image: "/img/svc-seo.webp",
   },
   {
     step: "03",
     title: "Launch & Optimize",
     text: "Creative and media go live, then AI optimizes delivery in real time with transparent reporting.",
-    image: "/img/svc-media.png",
+    image: "/img/svc-media.webp",
   },
 ];
 
 export const reasons = [
   { title: "AI-First Approach", text: "Machine learning optimizes every campaign in real time." },
-  { title: "Global Standards", text: "U.S. innovation meets UAE market understanding." },
+  { title: "Global Standards", text: "Global innovation meets worldwide market understanding." },
   { title: "Transparent Reporting", text: "Every decision backed by data you can see." },
-  { title: "360° Coverage", text: "From strategy to execution — digital, traditional and hybrid." },
+  { title: "360° Coverage", text: "From strategy to execution, digital, traditional and hybrid." },
   { title: "Faster Turnaround", text: "Automated processes mean quicker delivery and sharper results." },
 ];
 
