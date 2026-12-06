@@ -36,10 +36,16 @@ const ORDER = "ORDER BY sort_order ASC, id DESC";
 
 /** Testimonials shown on the website. */
 export async function listVisibleTestimonials() {
-  const db = await openDb();
-  const list = rows(db, `SELECT * FROM testimonials WHERE visible = 1 ${ORDER}`);
-  db.close();
-  return list;
+  // Never break the public site: if the database can't be read, show no testimonials.
+  try {
+    const db = await openDb();
+    const list = rows(db, `SELECT * FROM testimonials WHERE visible = 1 ${ORDER}`);
+    db.close();
+    return list;
+  } catch (e) {
+    console.error("Could not read testimonials:", e);
+    return [];
+  }
 }
 
 /** All testimonials, for the admin. */

@@ -51,17 +51,28 @@ export function slugify(s: string) {
 
 /** Published articles for the public site (reads the deployed database file). */
 export async function listPublished() {
-  const db = await openDb();
-  const list = rows(db, "SELECT * FROM articles WHERE status = 'published' ORDER BY published_at DESC");
-  db.close();
-  return list;
+  // Never break the public site: if the database can't be read, show no articles.
+  try {
+    const db = await openDb();
+    const list = rows(db, "SELECT * FROM articles WHERE status = 'published' ORDER BY published_at DESC");
+    db.close();
+    return list;
+  } catch (e) {
+    console.error("Could not read articles:", e);
+    return [];
+  }
 }
 
 export async function getPublished(slug: string) {
-  const db = await openDb();
-  const [a] = rows(db, "SELECT * FROM articles WHERE slug = ? AND status = 'published'", [slug]);
-  db.close();
-  return a ?? null;
+  try {
+    const db = await openDb();
+    const [a] = rows(db, "SELECT * FROM articles WHERE slug = ? AND status = 'published'", [slug]);
+    db.close();
+    return a ?? null;
+  } catch (e) {
+    console.error("Could not read article:", e);
+    return null;
+  }
 }
 
 /** All articles for the admin (reads the newest copy). */
