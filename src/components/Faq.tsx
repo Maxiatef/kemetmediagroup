@@ -3,29 +3,10 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { ease } from "./motion";
+import { faqs } from "@/lib/data";
+import { WithPh } from "./Placeholder";
 
-export const faqs = [
-  {
-    q: "What services does Kemet offer?",
-    a: "Four core services: Marketing Planning & Strategy, Media Buying & Performance Marketing, Branding & Creative Direction, and SEO & Growth Optimization, covering everything from strategy to execution.",
-  },
-  {
-    q: "Which advertising platforms do you work with?",
-    a: "Digital platforms including Meta, Google, TikTok, LinkedIn, YouTube and Snapchat, plus programmatic (display, CTV/OTT, native) and traditional media: TV, radio, outdoor and print.",
-  },
-  {
-    q: "How do you use AI in our campaigns?",
-    a: "We use AI for audience segmentation, ad optimization and programmatic buying, monitoring delivery in real time to reduce wasted spend and improve results.",
-  },
-  {
-    q: "How will we see the results?",
-    a: "Through transparent reporting and automated dashboards. Every campaign is measured, and every decision is backed by data you can see.",
-  },
-  {
-    q: "Where are you based, and who do you work with?",
-    a: "Our US office is in Clovis, California, with presence in the UAE and Egypt. We partner with businesses across the United States, the UAE and the wider Gulf region.",
-  },
-];
+
 
 export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -64,7 +45,7 @@ export default function Faq() {
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.5, ease }}
                 >
-                  <p className="max-w-2xl px-6 pb-6 text-[15px] leading-relaxed text-white">{f.a}</p>
+                  <p className="max-w-2xl px-6 pb-6 text-[15px] leading-relaxed text-white"><WithPh text={f.a} /></p>
                 </motion.div>
               )}
             </AnimatePresence>

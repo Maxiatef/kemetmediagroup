@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { useEffect, useState } from "react";
-import { nav, contact, services, projects } from "@/lib/data";
+import { nav, contact, services, projects, cta } from "@/lib/data";
 import { Arrow, PillButton } from "./ui";
 import { ease } from "./motion";
 
@@ -33,6 +33,8 @@ export default function Nav() {
     setOpen(false);
     setDrop(null);
   }, [pathname]);
+
+  if (pathname.startsWith("/admin")) return null;
 
   return (
     <>
@@ -158,7 +160,7 @@ export default function Nav() {
             </nav>
 
             <div className="hidden md:block">
-              <PillButton href="/contact">Let&apos;s talk</PillButton>
+              <PillButton href={cta.nav.href}>{cta.nav.label}</PillButton>
             </div>
 
             <button

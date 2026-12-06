@@ -68,7 +68,7 @@ export default function ProcessCards({ steps, title = "How we work" }: { steps: 
               <WordReveal text={title} className="h2" />
               <p className="eyebrow mt-2">(Process)</p>
             </div>
-            <div className="grid h-[62vh] max-h-[600px] grid-cols-4 gap-4">
+            <div className="grid h-[62vh] max-h-[600px] gap-4" style={{ gridTemplateColumns: `repeat(${steps.length + 1}, minmax(0, 1fr))` }}>
               {steps.map((s, i) => (
                 <StepCard key={s.step} s={s} i={i} total={steps.length + 1} progress={scrollYProgress} />
               ))}

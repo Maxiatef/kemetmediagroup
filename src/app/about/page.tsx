@@ -2,59 +2,53 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import Locations from "@/components/Locations";
-import ScrubText from "@/components/ScrubText";
+import ClosingCta from "@/components/ClosingCta";
+import { Ph } from "@/components/Placeholder";
 import Marquee from "@/components/Marquee";
 import { CountUp, Reveal, WordReveal } from "@/components/motion";
 import { PillButton } from "@/components/ui";
-import { contact, stats, team, values } from "@/lib/data";
+import { contact, cta, stats, team, values } from "@/lib/data";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", description: "Kemet Marketing Solutions is an AI-powered, full-service marketing agency founded in Clovis, California." };
 
-const timeline = [
-  { year: "2020", title: "Founded in Clovis, California", text: "Started with one purpose: help businesses grow through smarter, data-driven marketing." },
-  { year: "Today", title: "AI-powered 360° firm", text: "Evolved from a boutique agency into an AI-powered, full-service marketing partner." },
-  { year: "2025", title: "Expansion to UAE & KSA", text: "Virtual presence and remote expansion across the Gulf region." },
-];
 
 export default function AboutPage() {
   return (
     <>
       <PageHeader
         eyebrow="About Kemet"
-        title="Reimagining the future of marketing"
-        lead="From California to Dubai, Kemet Marketing Solutions blends artificial intelligence, creativity and strategy to redefine how businesses connect with their audience, and achieve results that matter."
+        title="Marketing Intelligence, Human Judgment"
+        lead={
+          <>
+            Kemet Marketing Solutions was founded in Clovis, California in <Ph>[May 2020]</Ph> to help businesses grow through
+            smarter, data-driven marketing. Today we are an AI-powered, full-service agency serving clients across the United
+            States, the UAE, Saudi Arabia and Egypt.
+          </>
+        }
       />
 
-      <section className="container-x py-16 sm:py-24">
-        <p className="eyebrow mb-8">How Kemet was born</p>
-        <ScrubText
-          className="scrub"
-          text="We bring together the innovation and creativity of Silicon Valley with the ambition and growth of Dubai's business landscape, where data, automation and human creativity work together to build global success stories."
-        />
+      <section className="container-x grid gap-3 py-16 sm:py-24 md:grid-cols-2">
+        <Reveal className="flex min-h-[300px] flex-col justify-between rounded-[32px] bg-ink p-8 text-white sm:p-12">
+          <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-white/50">Mission</p>
+          <p className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,2.4vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
+            Give every business access to intelligent marketing that improves performance, cuts waste and opens new growth.
+          </p>
+        </Reveal>
+        <Reveal delay={0.1} className="flex min-h-[300px] flex-col justify-between rounded-[32px] bg-white p-8 ring-1 ring-line sm:p-12">
+          <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-mute">Vision</p>
+          <p className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,2.4vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.03em]">
+            To be the most trusted AI-powered marketing partner for growing businesses in the United States and the Middle East.
+          </p>
+        </Reveal>
       </section>
 
-      <section className="container-x py-16 sm:py-24">
-        <WordReveal text="From local agency to global AI growth partner" className="h2 mb-14 max-w-[16ch]" />
-        <div className="grid gap-3 md:grid-cols-3">
-          {timeline.map((t, i) => (
-            <Reveal key={t.year} delay={i * 0.1} className="flex min-h-[300px] flex-col justify-between rounded-[28px] bg-white p-8 ring-1 ring-line">
-              <p className="display text-[4.5rem] text-accent">{t.year}</p>
-              <div>
-                <h3 className="font-[family-name:var(--font-display)] text-[1.5rem] font-semibold tracking-[-0.03em]">{t.title}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2/75">{t.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <Marquee items={["Innovation", "Partnership", "Accountability", "Art Direction", "Capability"]} />
+      <Marquee items={["Results over promises", "Transparency", "People + AI"]} />
 
       <section className="container-x py-28 sm:py-36">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr]">
           <div>
-            <p className="eyebrow mb-4">Our values</p>
-            <WordReveal text="What drives us" className="h2-sub max-w-[24ch]" />
+            <p className="eyebrow mb-4">What we value</p>
+            <WordReveal text="How we work with every client" className="h2-sub max-w-[24ch]" />
           </div>
           <div className="border-t border-line">
             {values.map((v, i) => (
@@ -66,6 +60,10 @@ export default function AboutPage() {
           </div>
         </div>
         <div className="mt-20 grid gap-10 sm:grid-cols-3">
+          <Reveal>
+            <p className="display text-[clamp(1.75rem,3vw,2.75rem)] leading-tight">Certified</p>
+            <p className="mt-2 text-[15px] text-mute">{contact.certification}</p>
+          </Reveal>
           {stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08}>
               <CountUp to={s.value} suffix={s.suffix} className="display text-[clamp(3rem,6vw,5.5rem)]" />
@@ -78,12 +76,13 @@ export default function AboutPage() {
       <section className="container-x pb-28 sm:pb-36">
         <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="eyebrow mb-4">Meet our team</p>
+            <p className="eyebrow mb-4">Our team</p>
             <WordReveal text="The minds behind the strategy" className="h2-sub max-w-[24ch]" />
+            <p className="mt-4 text-[15px] text-mute"><Ph>Add one line about each person</Ph></p>
           </div>
           <Reveal>
-            <PillButton href="/contact" variant="light">
-              Work with us
+            <PillButton href={cta.primary.href} variant="light">
+              {cta.primary.label}
             </PillButton>
           </Reveal>
         </div>
@@ -118,16 +117,18 @@ export default function AboutPage() {
       </section>
 
       <section className="container-x pb-28">
-        <Reveal className="grid gap-8 rounded-[32px] bg-white p-8 ring-1 ring-line sm:p-12 md:grid-cols-[1.4fr_1fr]">
+        <Reveal className="grid gap-10 rounded-[32px] bg-white p-8 ring-1 ring-line sm:p-12 lg:grid-cols-[1fr_1.6fr]">
           <div>
-            <p className="eyebrow">Global presence. Local insight.</p>
-            <p className="display mt-4 text-[clamp(2rem,4.5vw,4rem)]">{contact.offices.join(" · ")}</p>
+            <p className="eyebrow">Where we are</p>
+            <p className="mt-4 text-[15px] leading-relaxed text-ink-2">
+              {contact.company} is a {contact.certification}.
+            </p>
           </div>
-          <div className="self-end">
-            <Locations />
-          </div>
+          <Locations columns={2} />
         </Reveal>
       </section>
+
+      <ClosingCta />
     </>
   );
 }

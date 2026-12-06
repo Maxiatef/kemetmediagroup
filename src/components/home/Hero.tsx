@@ -4,9 +4,11 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { ease, CountUp } from "../motion";
 import { Eyebrow, PillButton } from "../ui";
+import { PhBadge } from "../Placeholder";
+import { cta } from "@/lib/data";
 
-const line1 = "AI-POWERED".split("");
-const line2 = "MARKETING".split("");
+const line1 = "AI-POWERED MARKETING,".replace(/ /g, " ").split("");
+const line2 = "BUILT FOR GROWTH".replace(/ /g, " ").split("");
 
 function Letters({ chars, delay }: { chars: string[]; delay: number }) {
   return (
@@ -70,8 +72,8 @@ export default function Hero() {
       <div className="container-x relative">
         <motion.h1
           style={{ y: titleY, opacity: titleO }}
-          aria-label="AI-Powered Marketing"
-          className="display text-[clamp(2.4rem,6.2vw,6rem)] leading-[0.92]"
+          aria-label="AI-Powered Marketing, Built for Growth"
+          className="display text-[clamp(2.1rem,5.4vw,5.25rem)] leading-[0.95]"
         >
           <Letters chars={line1} delay={0.1} />
           <span className="flex items-end justify-between gap-6">
@@ -80,9 +82,9 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1, ease, delay: 1 }}
-              className="mb-[0.9vw] hidden max-w-[32rem] text-[clamp(1.45rem,2.35vw,2.25rem)] font-normal leading-[1.35] tracking-[-0.01em] text-ink-2 lg:block"
+              className="mb-[0.6vw] hidden max-w-[30rem] text-[clamp(1.15rem,1.6vw,1.55rem)] font-normal leading-[1.35] tracking-[-0.01em] text-ink-2 lg:block"
             >
-              Data-driven marketing that scales your business. Not a prediction.
+              Kemet plans, buys, creates and measures your marketing across digital and traditional channels. AI does the heavy lifting; experienced people make the calls.
             </motion.span>
           </span>
         </motion.h1>
@@ -98,16 +100,18 @@ export default function Hero() {
             className="relative aspect-[4/5] overflow-hidden rounded-[28px] sm:aspect-[16/10] sm:rounded-[36px] lg:aspect-[16/8]"
           >
             <GlassScene progress={scrollYProgress} />
+            <PhBadge label="short looping video of campaign dashboards" />
 
             <div className="absolute inset-x-0 bottom-0 flex flex-col gap-6 p-5 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:p-10">
               <div className="max-w-xl">
                 <Eyebrow>What we do</Eyebrow>
                 <p className="mt-4 font-[family-name:var(--font-display)] text-[clamp(1.6rem,3vw,2.6rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-white drop-shadow-[0_2px_20px_rgba(0,0,0,0.25)]">
-                  Tailored AI-powered marketing for a smarter, stronger brand.
+                  Everything you need to grow, under one roof.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <PillButton href="/services" variant="light">
-                    Explore services
+                  <PillButton href={cta.primary.href}>{cta.primary.label}</PillButton>
+                  <PillButton href="/work" variant="light">
+                    See Our Work
                   </PillButton>
                 </div>
               </div>

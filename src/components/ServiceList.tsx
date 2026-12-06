@@ -51,7 +51,7 @@ export default function ServiceList() {
               >
                 <div className="grid gap-6 pt-7 sm:pl-[5.5rem] md:grid-cols-[1fr_320px]">
                   <ul className="grid gap-x-8 gap-y-2.5 text-[15px] text-ink-2/80 sm:grid-cols-2">
-                    {s.bullets.map((b) => (
+                    {s.included.map(({ title: b }) => (
                       <li key={b} className="flex gap-3">
                         <span className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
                         {b}

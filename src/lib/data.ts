@@ -1,3 +1,14 @@
+/**
+ * All website copy lives here. Source: "Kemet Marketing Solutions: Website Content (USA Edition)".
+ * Anything marked PLACEHOLDER is shown highlighted on the site; see PLACEHOLDERS.md for the full list.
+ */
+
+export const cta = {
+  primary: { label: "Book a Free Strategy Call", href: "/contact#book" },
+  secondary: { label: "Get a Free Marketing Audit", href: "/contact#book" },
+  nav: { label: "Book a Call", href: "/contact#book" },
+};
+
 export const contact = {
   email: "sales@kemetmediagroup.com",
   phone: "+1 (559) 712-8024",
@@ -5,24 +16,65 @@ export const contact = {
   address: "777 Minnewawa Ave, Suite 8",
   city: "Clovis, CA 93612, United States",
   mapUrl: "https://maps.app.goo.gl/4r6xZog2PqCbRTdJA",
+  hours: "Mon to Fri, 9 AM to 6 PM PT",
   offices: ["USA", "KSA", "UAE", "Egypt"],
+  // PLACEHOLDER: booking calendar link (Calendly, HubSpot, etc.)
+  calendarUrl: "#",
+  // PLACEHOLDER: WhatsApp number, e.g. https://wa.me/15597128024
+  whatsappUrl: "#",
+  company: "Kemet Publishing & Media Inc.",
+  certification: "California Certified Small Business",
 };
 
-/** Office list shown on About and Contact. code matches a flag in components/Flags.tsx */
-export const locations = [
-  { code: "USA", label: "US Office", lines: ["777 Minnewawa Ave, Suite 8", "Clovis, CA 93612, United States"], href: "https://maps.app.goo.gl/4r6xZog2PqCbRTdJA" },
-  { code: "EG", label: "Egypt", lines: ["Fifth Settlement (El Tagamoa El Khames)", "New Cairo, Egypt"] },
-  { code: "UAE", label: "UAE", lines: ["United Arab Emirates"] },
-  { code: "KSA", label: "KSA", lines: ["Kingdom of Saudi Arabia"] },
+/** Office list shown on About, Contact and the footer. code matches a flag in components/Flags.tsx */
+export type Location = {
+  code: string;
+  label: string;
+  city: string;
+  lines: string[];
+  href?: string;
+  note?: string;
+  placeholderLines?: string[];
+};
+
+export const locations: Location[] = [
+  {
+    code: "USA",
+    label: "United States (HQ)",
+    city: "Clovis, CA",
+    lines: ["777 Minnewawa Ave, Suite 8", "Clovis, CA 93612", "+1 (559) 712-8024", "Mon to Fri, 9 AM to 6 PM PT"],
+    href: "https://maps.app.goo.gl/4r6xZog2PqCbRTdJA",
+  },
+  {
+    code: "UAE",
+    label: "United Arab Emirates",
+    city: "Sharjah, UAE",
+    lines: ["Sharjah, UAE", "Mon to Fri, 9 AM to 6 PM GST"],
+    note: "Opening January 2027",
+  },
+  {
+    code: "KSA",
+    label: "Saudi Arabia",
+    city: "Jeddah, KSA",
+    lines: ["Jeddah, Saudi Arabia"],
+  },
+  {
+    code: "EG",
+    label: "Egypt",
+    city: "Cairo, Egypt",
+    lines: ["Fifth Settlement (El Tagamoa El Khames)", "New Cairo, Egypt"],
+  },
 ];
 
 export const socials = [
   { label: "Instagram", short: "IG", href: "https://www.instagram.com/kemetmarketingsolutions" },
-  { label: "Facebook", short: "FB", href: "https://www.facebook.com/kemetdigitalandsocial" },
   { label: "TikTok", short: "TT", href: "https://www.tiktok.com/@kemetmarketingsolutions" },
   { label: "YouTube", short: "YT", href: "https://youtube.com/@kemetmarketing" },
+  { label: "Facebook", short: "FB", href: "https://www.facebook.com/kemetdigitalandsocial" },
   { label: "X", short: "X", href: "https://x.com/kemetmediagroup" },
-  // TODO: replace "#" with the Snapchat profile link, e.g. https://www.snapchat.com/add/YOUR_USERNAME
+  // PLACEHOLDER: LinkedIn company page link
+  { label: "LinkedIn", short: "IN", href: "#" },
+  // PLACEHOLDER: Snapchat profile link, e.g. https://www.snapchat.com/add/YOUR_USERNAME
   { label: "Snapchat", short: "SC", href: "#" },
 ];
 
@@ -31,392 +83,373 @@ export const nav = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
+  { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
+
+export const regions = ["United States", "UAE", "Saudi Arabia", "Egypt"];
+
+/* ---------------------------------------------------------------- Services */
 
 export type Service = {
   slug: string;
   index: string;
   title: string;
+  /** One line used on cards, the home list and the menu. */
   short: string;
+  headline: string;
   image: string;
+  imagePlaceholder?: boolean;
   intro: string;
-  tags: string[];
-  bullets: string[];
-  processTitle: string;
-  processLead: string;
-  steps: { title: string; text: string }[];
-  pillars: { title: string; text: string }[];
+  included: { title: string; text: string }[];
+  bestFor: string;
+  howItWorks?: { title: string; text: string }[];
+  note?: { title: string; text: string };
+  cta: { label: string; href: string };
+  relatedProject?: string;
+  metaTitle?: string;
+  metaDescription?: string;
 };
 
 export const services: Service[] = [
   {
-    slug: "marketing-planning-strategy",
+    slug: "marketing-strategy",
     index: "01",
-    title: "Marketing Planning & Strategy",
-    short: "Every successful campaign starts with a strong plan.",
+    title: "Strategy & Planning",
+    short: "Know your market, your buyer and where to spend.",
+    headline: "Marketing Strategy That Starts With Data",
     image: "/img/svc-strategy.webp",
     intro:
-      "Our Marketing Planning and Strategy service helps businesses understand their market, define their ideal audience, and craft data-driven strategies that lead to measurable growth.",
-    tags: ["Strategy", "Brand Identity", "Communication", "Research", "Consultation"],
-    bullets: [
-      "Market, competitor & audience analysis",
-      "Customer journey & buying behavior insights",
-      "Brand positioning & messaging strategy",
-      "Campaign roadmap, budget & channel planning",
+      "Before you spend a dollar, know who buys, why they buy and which channels reach them. We use AI analytics to turn market and customer data into a plan your team can act on.",
+    included: [
+      { title: "Market & competitor analysis", text: "Where you stand, where competitors are weak and where you can win." },
+      { title: "Audience segmentation", text: "AI groups your buyers by demographics, behavior and intent." },
+      { title: "Buying-behavior insights", text: "The triggers and objections behind a purchase decision." },
+      { title: "Marketing audit", text: "A review of your current channels, spend and results." },
+      { title: "Campaign roadmap", text: "Channel mix, budget split, timeline and KPIs." },
     ],
-    processTitle: "Our comprehensive strategy process",
-    processLead:
-      "Whether you're a startup or an industry star, we're here to promote your brand through creative research and real human-centred design.",
-    steps: [
-      {
-        title: "Market & Competitor Analysis",
-        text: "Deep market intelligence and competitive benchmarking to uncover your market position and identify opportunities.",
-      },
-      {
-        title: "Audience Segmentation",
-        text: "Using advanced AI tools, we segment audiences by demographics, behavior, and intent, reaching the right people at the right time.",
-      },
-      {
-        title: "Buying Behavior Insights",
-        text: "We study purchase journeys, triggers, and preferences to build campaigns that influence decisions and drive conversions.",
-      },
-    ],
-    pillars: [
-      {
-        title: "Market Intelligence",
-        text: "Mapping competitor positioning, pricing, messaging, and channel activity to find where demand exists, and where it's being missed.",
-      },
-      {
-        title: "AI-Driven Segmentation",
-        text: "Segments built on behavior, intent, and conversion signals, not assumptions, so you target high-probability buyers.",
-      },
-      {
-        title: "Data-Driven Decisions",
-        text: "Every recommendation is backed by performance data, letting you allocate budget and prioritize channels with confidence.",
-      },
-    ],
+    bestFor: "Companies entering a new market, launching a product, or unsure where their budget is working.",
+    cta: { label: "Get a Free Marketing Audit", href: "/contact#book" },
+    relatedProject: "middle-east-fiber-cables",
   },
   {
-    slug: "media-buying-performance-marketing",
+    slug: "media-buying",
     index: "02",
-    title: "Media Buying & Performance Marketing",
-    short: "Your brand, where attention, intent and performance meet.",
+    title: "Media Buying & Performance",
+    short: "Reach the right people on TV, streaming, search and social, and pay less per result.",
+    headline: "Media Buying and Performance Marketing",
     image: "/img/svc-media.webp",
     intro:
-      "We use AI and automation to evaluate channel performance in real time, select the right placements, and optimize spend for stronger reach, better efficiency, and measurable ROI across digital and traditional media.",
-    tags: ["AI Ad Optimization", "Programmatic Buying", "Performance Campaigns", "Multi-Channel", "Budget Efficiency"],
-    bullets: [
-      "Traditional media buying: TV, radio, outdoor, print",
-      "Digital advertising: Meta, Google, TikTok, LinkedIn, YouTube",
-      "Programmatic advertising: display, CTV/OTT, native ads",
-      "Performance campaigns: leads, sales, CPA & ROAS optimization",
-      "Media budget optimization & spend control",
+      "We place your brand where your customers already are, online and offline, and use AI to cut wasted spend so every dollar works harder.",
+    included: [
+      { title: "Traditional media", text: "TV, radio, billboards, print and direct mail, planned and negotiated for you." },
+      { title: "Paid search & social", text: "Google, Meta, TikTok, LinkedIn, YouTube and Snapchat campaigns built for leads and sales." },
+      { title: "Programmatic & streaming TV", text: "Display, CTV/OTT and native ads bought automatically to reach the right viewers." },
+      { title: "E-commerce campaigns", text: "Google Shopping, Performance Max and catalog ads tuned for return on ad spend." },
+      { title: "Budget control", text: "Daily pacing and AI bid adjustments against your cost-per-result targets." },
     ],
-    processTitle: "Precision media execution",
-    processLead: "We place your brand where attention, intent, and performance meet.",
-    steps: [
-      {
-        title: "AI Ad Optimization",
-        text: "AI-driven analysis across major ad platforms to improve delivery, reduce wasted spend, and maximize return on every placement.",
-      },
-      {
-        title: "Programmatic Advertising",
-        text: "Automated media buying that reaches the right audience at the right time with sharper targeting precision.",
-      },
-      {
-        title: "Multi-Channel Placement",
-        text: "Coordinated placements across digital and traditional media for consistency, visibility, and clearer outcomes.",
-      },
-    ],
-    pillars: [
-      {
-        title: "Channel Precision",
-        text: "Channels matched to your audience, objectives, and budget, placed where they generate the strongest return.",
-      },
-      {
-        title: "Always-On Optimization",
-        text: "Campaign delivery monitored and improved across Google, Meta, TikTok, Snapchat and more.",
-      },
-      {
-        title: "Programmatic Efficiency",
-        text: "Automated buying that cuts waste and keeps spend under control.",
-      },
-    ],
+    bestFor: "Brands that want more leads or sales at a lower cost per result.",
+    cta: { label: "Book a Free Strategy Call", href: "/contact#book" },
+    relatedProject: "california-clean-solar",
   },
   {
-    slug: "branding-creative-direction",
+    slug: "creative-content-web",
     index: "03",
-    title: "Branding & Creative Direction",
-    short: "Consistent, sharp brand communication at every touchpoint.",
+    title: "Creative, Content & Web",
+    short: "Brands, videos and websites that turn attention into customers.",
+    headline: "Creative, Content and Websites That Convert",
     image: "/img/svc-branding.webp",
     intro:
-      "We combine creative concepts, copywriting, design assets, content production, and web experience to help your brand look sharper, communicate clearly, and stay consistent across every touchpoint.",
-    tags: ["Creative Direction", "Copywriting", "Social & Print", "Video Production", "Web & UI/UX"],
-    bullets: [
-      "Creative direction, campaign concepts & copywriting",
-      "Ad creatives, social media assets & print designs",
-      "Content marketing, reels, stories & video production",
-      "Website design, development & landing pages",
-      "UI/UX, mobile optimization & website maintenance",
+      "Good targeting needs good creative. Our team builds the brand, the content and the website that turn attention into customers.",
+    included: [
+      { title: "Branding", text: "Logo, identity, messaging and packaging." },
+      { title: "Campaign creative", text: "Concepts, copywriting, ad designs and print." },
+      { title: "Video & social content", text: "Reels, stories, short-form video and branded films." },
+      { title: "Websites & landing pages", text: "Fast, mobile-first sites built to convert, plus ongoing maintenance." },
     ],
-    processTitle: "Creative execution",
-    processLead: "We turn brand ideas into visual assets, content, and digital experiences.",
-    steps: [
-      {
-        title: "Campaign Concepts & Copywriting",
-        text: "Creative campaign ideas, headlines, messaging, and copy direction that help your brand communicate with clarity.",
-      },
-      {
-        title: "Creative Assets & Content",
-        text: "Ad creatives, social visuals, print, reels, stories and branded video built for each platform and audience.",
-      },
-      {
-        title: "Web & Digital Experience",
-        text: "Websites, landing pages, UI/UX and mobile experiences designed to support your marketing goals.",
-      },
-    ],
-    pillars: [
-      {
-        title: "Campaign Direction",
-        text: "Concepts, visual themes and creative routes that give your marketing a stronger idea and clearer message.",
-      },
-      {
-        title: "Ad & Social Assets",
-        text: "Digital and print assets for ads, social and promotions, always visually consistent.",
-      },
-      {
-        title: "Content & Video",
-        text: "Reels, stories and branded video that keep your audience engaged.",
-      },
-    ],
+    bestFor: "New brands, rebrands and businesses whose ads get clicks but not customers.",
+    cta: { label: "Book a Free Strategy Call", href: "/contact#book" },
+    relatedProject: "german-kitchen-studio",
   },
   {
-    slug: "seo-growth-optimization",
+    slug: "seo",
     index: "04",
-    title: "SEO & Growth Optimization",
-    short: "Get discovered, understood, cited and selected.",
+    title: "SEO & Growth",
+    short: "Get found on Google and in AI search, then win back visitors who didn't buy.",
+    headline: "SEO and Growth: Get Found, Then Get Chosen",
     image: "/img/svc-seo.webp",
     intro:
-      "Our SEO, AEO & GEO service improves visibility across search engines, answer engines, and AI-powered platforms, combining technical SEO, keyword strategy, structured content, entity optimization, analytics and conversion improvements.",
-    tags: ["Technical SEO", "Keyword Mapping", "AEO", "GEO", "Content SEO", "Analytics"],
-    bullets: [
-      "SEO strategy, keyword research & content SEO",
-      "On-page, technical, local SEO & link-building",
-      "Automated dashboards & performance reporting",
-      "Retargeting & re-engagement campaigns",
-      "Conversion tracking, funnel analysis & growth recommendations",
+      "Customers now search on Google and ask AI assistants like ChatGPT. We make sure your business shows up in both, then bring back the visitors who left without buying.",
+    included: [
+      { title: "SEO", text: "Keyword strategy, technical fixes, on-page content and link-building." },
+      { title: "Local SEO", text: "Google Business Profile, reviews and map rankings." },
+      { title: "GEO & AEO", text: "Content structured so AI search tools and answer engines cite your business." },
+      { title: "Retargeting", text: "Personalized ads that win back past visitors and customers." },
+      { title: "Tracking & dashboards", text: "Conversion tracking, funnel analysis and a live performance dashboard." },
     ],
-    processTitle: "Search & AI visibility",
-    processLead: "We improve how your website ranks, answers, and appears across search and AI platforms.",
-    steps: [
+    bestFor: "Businesses that want steady inbound leads without paying for every click.",
+    cta: { label: "Get a Free SEO Audit", href: "/contact#book" },
+    relatedProject: "truecare",
+  },
+  {
+    slug: "ai-automation-agents",
+    index: "05",
+    title: "AI Automation & Agents",
+    short: "AI assistants that answer leads, qualify them and keep your pipeline moving around the clock.",
+    headline: "AI Automation and Agents for Marketing and Sales",
+    image: "/img/svc-media.webp",
+    imagePlaceholder: true,
+    intro:
+      "Most businesses lose leads in the gap between the ad and the first reply. We build AI agents and automations that answer every inquiry in seconds, qualify it, book the meeting and update your CRM, day and night, in English or Arabic. Your team spends its time on conversations that close.",
+    included: [
       {
-        title: "Technical SEO",
-        text: "Indexing, crawlability, page speed, metadata, redirects, mobile performance and Core Web Vitals.",
+        title: "AI lead agents",
+        text: "Chat and messaging assistants on your website, WhatsApp, Instagram and Facebook that answer questions, qualify leads and book appointments.",
       },
       {
-        title: "AEO & Content Mapping",
-        text: "Pages, FAQs, headings and schema structured around the real questions your audience asks.",
+        title: "CRM & sales automation",
+        text: "New leads routed, scored and followed up automatically in HubSpot, Salesforce, Zoho or your current CRM.",
       },
       {
-        title: "GEO & AI Visibility",
-        text: "Stronger entities, authority signals and source credibility so AI answers represent your business accurately.",
+        title: "E-commerce automation",
+        text: "Abandoned-cart, product-recommendation and post-purchase flows connected to Shopify or WooCommerce.",
+      },
+      {
+        title: "Content workflows",
+        text: "AI drafts of ads, posts and emails in multiple languages, reviewed and approved by our editors before anything is published.",
+      },
+      {
+        title: "Automated reporting & alerts",
+        text: "Dashboards that update themselves and alerts when spend, leads or costs move outside your targets.",
       },
     ],
-    pillars: [
-      {
-        title: "Keyword & Content Mapping",
-        text: "High-intent search opportunities mapped to the right pages and content.",
-      },
-      {
-        title: "Analytics & Tracking",
-        text: "Automated dashboards and conversion tracking so every gain is measurable.",
-      },
-      {
-        title: "Growth Recommendations",
-        text: "Funnel analysis that turns traffic into qualified leads and sales.",
-      },
+    howItWorks: [
+      { title: "Map", text: "We review your lead flow and find the manual steps that cost time or deals." },
+      { title: "Build", text: "We design, train and connect the agent or automation to your tools." },
+      { title: "Test", text: "We run it alongside your team until answers and handoffs are right." },
+      { title: "Run & improve", text: "We monitor every conversation and improve the agent each month." },
     ],
+    note: {
+      title: "Built responsibly",
+      text: "Every agent hands off to a person when it should, follows your brand voice, and is set up to respect the data-privacy laws in each market we serve.",
+    },
+    bestFor: "Businesses with steady lead volume, a small sales team, or customers who message after hours.",
+    cta: { label: "Book an AI Automation Demo", href: "/contact#book" },
+    metaTitle: "AI Automation & AI Agents for Marketing | Kemet",
+    metaDescription:
+      "AI agents and marketing automation that answer, qualify and book leads 24/7, connect your CRM and cut manual work. Built and managed by Kemet.",
   },
 ];
+
+/* ---------------------------------------------------------------- Work */
 
 export type Project = {
   slug: string;
   name: string;
   client: string;
+  industry: string;
+  country: string;
   image: string;
+  imagePlaceholder?: boolean;
   tags: string[];
+  /** Used by the Work page filter. */
+  categories: string[];
   year: string;
   platforms: string;
   service: string;
   headline: string;
   summary: string;
-  body: string;
-  deliverables: string[];
+  challenge: string;
+  challengePlaceholder?: boolean;
+  whatWeDid: string[];
   highlight: { value: string; label: string };
-  stats?: { value: string; label: string; note: string }[];
-  goals?: { title: string; text: string }[];
+  results: { value: string; label: string; placeholder?: boolean }[];
+  servicesUsed: string[];
+  placeholder?: boolean;
 };
 
 export const projects: Project[] = [
   {
     slug: "truecare",
-    name: "TrueCare",
+    name: "True Care Clinic",
     client: "True Care Clinic",
+    industry: "Healthcare",
+    country: "California, USA",
     image: "/img/truecare.png",
     tags: ["Website", "Performance", "SEO"],
+    categories: ["Performance Marketing", "Web", "SEO"],
     year: "2025 to 2026",
     platforms: "Meta Ads, Google Ads, WordPress",
     service: "Website, Performance Marketing, SEO",
     headline: "A digital growth funnel for healthcare",
-    summary: "A performance ecosystem turning digital traffic into patient calls and messages.",
-    body:
-      "True Care Clinic needed to strengthen its online presence, attract high-intent patients, and turn digital traffic into inquiries, messages, and calls. We built a performance-driven ecosystem combining a modern website, targeted Meta and Google campaigns, and SEO to drive measurable growth.",
-    deliverables: [
-      "Website & Digital Presence",
-      "Meta Advertising Campaigns",
-      "Google Ads Search Campaigns",
-      "SEO & Organic Visibility",
-      "Reporting & Performance Analysis",
+    summary: "3,200+ monthly site visits and 157+ five-star Google reviews within a year.",
+    challenge:
+      "True Care Clinic needed a stronger online presence to attract high-intent patients. Digital traffic was not turning into inquiries, messages and calls.",
+    whatWeDid: [
+      "Built a modern, mobile-first website focused on appointments.",
+      "Ran targeted Meta and Google Ads campaigns for patient inquiries.",
+      "Grew organic visibility with SEO and Google Business Profile work.",
     ],
-    highlight: { value: "570", label: "Instagram profile visits" },
-    stats: [
-      { value: "570", label: "Instagram profile visits", note: "$1.02 cost per result" },
-      { value: "560", label: "Facebook follows", note: "$1.25 cost per result" },
-      { value: "77", label: "Google Ads clicks", note: "5,970 impressions" },
-      { value: "20", label: "Call-button conversions", note: "$117 per conversion" },
+    highlight: { value: "3,200+", label: "Monthly site visits" },
+    results: [
+      { value: "3,200+", label: "Monthly site visits" },
+      { value: "157+", label: "Five-star Google reviews" },
+      { value: "1 year", label: "To get there" },
     ],
+    servicesUsed: ["seo", "media-buying", "creative-content-web"],
   },
   {
-    slug: "sf-shoply",
-    name: "SF Shoply",
-    client: "SF Shoply",
-    image: "/img/sfshoply.png",
-    tags: ["Website", "E-commerce"],
-    year: "2025 to 2026",
-    platforms: "WordPress",
-    service: "Website Design & Development",
-    headline: "A digital storefront for a food brand",
-    summary: "A clean, responsive storefront with product-led visuals and a clear path to order.",
-    body:
-      "SF Shoply needed a clean, responsive website that presents the brand clearly, showcases its food offering, and creates a smoother browsing experience. We translated the brand identity into a structured digital storefront with clear navigation, product-led visuals, mobile-friendly layouts, and action-focused sections.",
-    deliverables: [
-      "Website Structure & Layout",
-      "Homepage Design",
-      "Brand Implementation",
-      "Responsive Experience",
-      "Product Presentation",
-      "User Journey & Navigation",
+    slug: "california-clean-solar",
+    name: "California Clean Solar",
+    client: "California Clean Solar",
+    industry: "Home services",
+    country: "California, USA",
+    image: "/img/ca-clean-solar.webp",
+    imagePlaceholder: true,
+    tags: ["Performance", "Local Services Ads"],
+    categories: ["Performance Marketing"],
+    year: "[Year]",
+    platforms: "Google Local Services Ads",
+    service: "Media Buying & Performance",
+    headline: "3.5x return on ad spend from local search",
+    summary: "3.5x return on ad spend in 12 months from Google Local Services Ads.",
+    challenge: "[Two sentences on the challenge California Clean Solar faced before working with Kemet.]",
+    challengePlaceholder: true,
+    whatWeDid: [
+      "Set up and managed Google Local Services Ads.",
+      "[Second action to confirm]",
+      "[Third action to confirm]",
     ],
-    highlight: { value: "100%", label: "Responsive storefront" },
-    goals: [
-      { title: "Brand Presence", text: "A stronger online identity for the food brand." },
-      { title: "Product Discovery", text: "An offering that's easier to browse, understand and explore." },
-      { title: "Mobile Experience", text: "Smooth across desktop, tablet and mobile." },
-      { title: "Clear User Journey", text: "Visitors guided toward order, inquiry or contact." },
+    highlight: { value: "3.5x", label: "Return on ad spend" },
+    results: [
+      { value: "3.5x", label: "Return on ad spend" },
+      { value: "12 months", label: "Time frame" },
+      { value: "[Result 3]", label: "[Label to confirm]", placeholder: true },
     ],
-  },
-  {
-    slug: "german-kitchen-studio",
-    name: "German Kitchen Studio",
-    client: "German Kitchen Studio (GKS)",
-    image: "/img/gks.png",
-    tags: ["Website", "Social Media"],
-    year: "2024 to 2025",
-    platforms: "WordPress, Meta",
-    service: "Website Design & Development, Social Media Marketing",
-    headline: "A premium digital showroom for interior living",
-    summary: "A refined showroom for kitchens, bathrooms and living, built around booking appointments.",
-    body:
-      "German Kitchen Studio needed a refined website presenting premium interior solutions with the clarity and elegance expected from the brand. It showcases kitchens, bathrooms, living solutions, fittings and appliances through a polished browsing experience with clear navigation and appointment-focused journeys.",
-    deliverables: [
-      "Premium Website Experience",
-      "Product Catalog Structure",
-      "Kitchen & Interior Showcase",
-      "Responsive Experience",
-      "Appointment Journey",
-      "Brand-Led Visual Direction",
-    ],
-    highlight: { value: "6", label: "Product categories organized" },
-    goals: [
-      { title: "Premium Presence", text: "A refined interior and kitchen design brand online." },
-      { title: "Product Discovery", text: "Kitchens, bathrooms, living, fittings and appliances in clear paths." },
-      { title: "Appointment Journey", text: "Visitors guided to quotes, free appointments and consultations." },
-      { title: "Responsive Showroom", text: "A polished experience on every screen." },
-    ],
+    servicesUsed: ["media-buying"],
   },
   {
     slug: "middle-east-fiber-cables",
-    name: "Middle East Fiber Cables",
+    name: "MEFC",
     client: "Middle East Fiber Cable Manufacturing",
+    industry: "Industrial manufacturing",
+    country: "Saudi Arabia",
     image: "/img/mefc.webp",
-    tags: ["Personal Branding", "Content"],
+    tags: ["SEO", "LinkedIn", "Content"],
+    categories: ["SEO", "Branding"],
     year: "2025 to 2026",
-    platforms: "Meta, LinkedIn, Mailchimp",
-    service: "Executive Personal Branding, Newsletter & Social Content",
-    headline: "Industry authority through strategic content",
-    summary: "Executive branding, editorial positioning and a monthly newsletter for an industrial leader.",
-    body:
-      "MEFC needed a stronger, more consistent digital voice, one that communicates its expertise, strengthens stakeholder relationships, and positions its leadership in the regional industrial landscape. We built an integrated content strategy combining executive personal branding, editorial positioning, monthly newsletters and ongoing social content.",
-    deliverables: [
-      "CEO LinkedIn Personal Branding",
-      "Monthly Newsletter Strategy & Copy",
-      "Executive Media Positioning",
-      "Corporate Social Media Content",
+    platforms: "LinkedIn, Meta, Mailchimp",
+    service: "Bilingual SEO, LinkedIn & Content",
+    headline: "Industry authority through bilingual SEO and LinkedIn",
+    summary: "Monthly website views up more than 1,000% after a bilingual SEO and LinkedIn program.",
+    challenge:
+      "MEFC needed a stronger, more consistent digital voice to show its expertise. It also wanted to position its leadership across the regional industrial market.",
+    whatWeDid: [
+      "Ran a bilingual (Arabic and English) SEO program for the website.",
+      "Built CEO thought leadership on LinkedIn.",
+      "Wrote a monthly newsletter and ongoing social content.",
     ],
-    highlight: { value: "12", label: "Newsletters a year" },
-    goals: [
-      { title: "Thought Leadership", text: "The CEO positioned as a voice of the cable manufacturing sector on LinkedIn." },
-      { title: "Publication Feature", text: "The CEO's story placed in a major financial and managerial publication." },
-      { title: "Monthly Newsletter", text: "Stakeholders kept informed on news, projects and achievements." },
-      { title: "Social Content", text: "Ongoing content communicating products, milestones and insights." },
+    highlight: { value: "+1,000%", label: "Monthly website views" },
+    results: [
+      { value: "+1,000%", label: "Monthly website views" },
+      { value: "2", label: "Languages: Arabic & English" },
+      { value: "12", label: "Newsletters a year" },
     ],
+    servicesUsed: ["seo", "creative-content-web", "marketing-strategy"],
+  },
+  {
+    // PLACEHOLDER: the doc asks for a fourth featured case study. German Kitchen Studio is used until it is chosen.
+    slug: "german-kitchen-studio",
+    name: "German Kitchen Studio",
+    client: "German Kitchen Studio (GKS)",
+    industry: "Interior design & retail",
+    country: "[Country]",
+    image: "/img/gks.png",
+    tags: ["Website", "Social Media"],
+    categories: ["Web", "Branding"],
+    year: "2024 to 2025",
+    platforms: "WordPress, Meta",
+    service: "Website Design & Development, Social Media",
+    headline: "A premium digital showroom for interior living",
+    summary: "A refined showroom for kitchens, bathrooms and living, built around booking appointments.",
+    challenge:
+      "German Kitchen Studio needed a website as polished as its showrooms. Visitors had to find products easily and book a design appointment.",
+    whatWeDid: [
+      "Designed and built a premium product catalog website.",
+      "Organized kitchens, bathrooms, living, fittings and appliances into clear paths.",
+      "Created an appointment journey for quotes and free consultations.",
+    ],
+    highlight: { value: "6", label: "Product categories organized" },
+    results: [
+      { value: "6", label: "Product categories" },
+      { value: "[Result 2]", label: "[Label to confirm]", placeholder: true },
+      { value: "[Result 3]", label: "[Label to confirm]", placeholder: true },
+    ],
+    servicesUsed: ["creative-content-web"],
+    placeholder: true,
   },
 ];
 
-export const gallery = [
-  { name: "Stavros Catering", type: "Website", image: "/img/stavros.png" },
-  { name: "Pacific Dental Clinic", type: "Website", image: "/img/pacific.webp" },
-  { name: "Urban Design Engineering", type: "Website", image: "/img/urban.png" },
-  { name: "Hero Express Way", type: "Website", image: "/img/heroexp.png" },
-  { name: "Luxury Limo OC", type: "Website", image: "/img/limo.png" },
-  { name: "Global Nexus Management", type: "Branding", image: "/img/gnm.jpeg" },
-  { name: "Nami Sushi Bar", type: "Branding", image: "/img/nami.webp" },
+export type GalleryItem = { name: string; type: string; categories: string[]; image?: string };
+
+/** Additional projects from the doc. Items without an image show a highlighted placeholder. */
+export const gallery: GalleryItem[] = [
+  { name: "SF Shoply", type: "Website", categories: ["Web"], image: "/img/sfshoply.png" },
+  { name: "Global Nexus Management", type: "Branding", categories: ["Branding"], image: "/img/gnm.jpeg" },
+  { name: "Pacific Dental Clinic", type: "Website", categories: ["Web"], image: "/img/pacific.webp" },
+  { name: "Kemyt Gallery Dubai", type: "[Service]", categories: [] },
+  { name: "C4 Fresno", type: "[Service]", categories: [] },
+  { name: "St. George Private Security", type: "[Service]", categories: [] },
+  { name: "Gor & Associates", type: "[Service]", categories: [] },
+  { name: "Stavros Catering", type: "Website", categories: ["Web"], image: "/img/stavros.png" },
+  { name: "Urban Design Engineering", type: "Website", categories: ["Web"], image: "/img/urban.png" },
+  { name: "Hero Express Way", type: "Website", categories: ["Web"], image: "/img/heroexp.png" },
+  { name: "Luxury Limo OC", type: "Website", categories: ["Web"], image: "/img/limo.png" },
+  { name: "Nami Sushi Bar", type: "Branding", categories: ["Branding"], image: "/img/nami.webp" },
 ];
+
+export const workFilters = ["All", "Performance Marketing", "Web", "SEO", "Branding", "AI Automation"];
+
+/* ---------------------------------------------------------------- Shared sections */
 
 export const process = [
   {
     step: "01",
     title: "Discover",
-    text: "Market, competitor and audience analysis to understand exactly where your growth will come from.",
+    text: "A 30 to 45 minute call to understand your goals, numbers and current marketing.",
     image: "/img/svc-strategy.webp",
   },
   {
     step: "02",
     title: "Plan",
-    text: "Positioning, messaging, budget and a channel roadmap, every decision backed by data.",
+    text: "A strategy, channel mix and budget built on market and audience data.",
     image: "/img/svc-seo.webp",
   },
   {
     step: "03",
-    title: "Launch & Optimize",
-    text: "Creative and media go live, then AI optimizes delivery in real time with transparent reporting.",
+    title: "Launch",
+    text: "Creative and campaigns go live, with AI tuning targeting and bids daily.",
     image: "/img/svc-media.webp",
+  },
+  {
+    step: "04",
+    title: "Report & improve",
+    text: "A live dashboard plus a monthly review of what worked and what changes next.",
+    image: "/img/svc-branding.webp",
   },
 ];
 
 export const reasons = [
-  { title: "AI-First Approach", text: "Machine learning optimizes every campaign in real time." },
-  { title: "Global Standards", text: "Global innovation meets worldwide market understanding." },
-  { title: "Transparent Reporting", text: "Every decision backed by data you can see." },
-  { title: "360° Coverage", text: "From strategy to execution, digital, traditional and hybrid." },
-  { title: "Faster Turnaround", text: "Automated processes mean quicker delivery and sharper results." },
+  { title: "AI on every campaign", text: "Machine learning adjusts targeting, bids and budgets as results come in." },
+  { title: "Digital and traditional, together", text: "One team plans TV, radio, outdoor, streaming, search and social as one budget." },
+  { title: "You see every dollar", text: "A live dashboard and plain-English monthly reports." },
+  { title: "Local in every market", text: "U.S. headquarters in California, with a team on the ground in the UAE." },
 ];
 
 export const values = [
-  { title: "Innovation", text: "Constantly evolving with AI and market trends." },
-  { title: "Partnership", text: "Building long-term relationships with our clients." },
-  { title: "Accountability", text: "Every campaign measured. Every result transparent." },
+  { title: "Results over promises", text: "We agree on the numbers up front and report against them." },
+  { title: "Transparency", text: "You see what we spend, where and what it returns." },
+  { title: "People + AI", text: "Technology speeds the work; experienced marketers own the decisions." },
 ];
 
 export const team = [
@@ -428,7 +461,34 @@ export const team = [
 ];
 
 export const stats = [
-  { value: 98, suffix: "%", label: "Clients satisfied and returning" },
-  { value: 120, suffix: "+", label: "Projects delivered in 4 countries" },
-  { value: 2020, suffix: "", label: "Founded in Clovis, California" },
+  { value: 98, suffix: "%", label: "Client satisfaction" },
+  { value: 120, suffix: "+", label: "Projects delivered" },
+];
+
+export const faqs = [
+  {
+    q: "Who do you work with?",
+    a: "Growing and established businesses in the U.S. and the Middle East, from local service companies to e-commerce brands and manufacturers.",
+  },
+  {
+    q: "Do you handle traditional media too?",
+    a: "Yes. We plan and buy TV, radio, outdoor and print alongside digital, under one budget.",
+  },
+  {
+    q: "How does AI change the results?",
+    a: "It reviews performance continuously and shifts budget, bids and targeting toward what is working, so less money goes to what isn't.",
+  },
+  {
+    q: "How do I know what I'm getting?",
+    a: "You get a live dashboard and a monthly report that ties spend to leads, sales and return on ad spend.",
+  },
+  { q: "Is there a minimum contract?", a: "[Confirm terms]", placeholder: true },
+  { q: "Do you work in Arabic?", a: "Yes. We create campaigns, content and AI agents in English and Arabic." },
+];
+
+/** PLACEHOLDER: replace with real articles when the blog launches. */
+export const insights = [
+  { title: "[Article title]", category: "AI", excerpt: "[One-line summary of the article.]" },
+  { title: "[Article title]", category: "Advertising", excerpt: "[One-line summary of the article.]" },
+  { title: "[Article title]", category: "Growth", excerpt: "[One-line summary of the article.]" },
 ];

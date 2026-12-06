@@ -1,7 +1,7 @@
 import { WordReveal, Reveal } from "./motion";
 import { Eyebrow } from "./ui";
 
-export default function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
+export default function PageHeader({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: React.ReactNode }) {
   return (
     <section className="relative overflow-hidden pb-16 pt-36 sm:pb-24 sm:pt-44">
       <div className="pointer-events-none absolute inset-0 grid-bg [mask-image:linear-gradient(to_bottom,black,transparent)]" />

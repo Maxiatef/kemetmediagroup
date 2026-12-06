@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { useRef } from "react";
 import type { Project } from "@/lib/data";
 import { Chip, PillButton } from "./ui";
+import { PhBadge } from "./Placeholder";
 
 function Card({
   p,
@@ -30,13 +31,14 @@ function Card({
       >
         <div className="grid h-[80svh] grid-rows-[1fr_auto] gap-2 md:h-auto md:grid-rows-none md:grid-cols-[1.45fr_1fr] md:aspect-[16/8.2]">
           <div className="relative overflow-hidden rounded-[22px] bg-[#d9d9d6] sm:rounded-[28px]">
+            {p.imagePlaceholder && <PhBadge label="project photo" />}
             <motion.div style={{ scale: imgScale }} className="absolute inset-0">
               <Image
                 src={p.image}
                 alt={`${p.name} project`}
                 fill
                 sizes="(min-width: 768px) 60vw, 100vw"
-                className="mono object-cover"
+                className={`mono ${p.imagePlaceholder ? "object-contain p-10" : "object-cover"}`}
               />
             </motion.div>
           </div>

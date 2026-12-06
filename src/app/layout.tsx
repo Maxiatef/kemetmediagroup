@@ -19,7 +19,15 @@ export const metadata: Metadata = {
     template: "%s | Kemet Marketing Solutions",
   },
   description:
-    "Tailored AI-powered marketing solutions for a smarter, stronger brand. Strategy, media buying, branding and SEO across the USA and the Gulf.",
+    "Kemet is an AI-powered marketing agency in California. Strategy, media buying, creative, SEO and AI automation that deliver measurable growth.",
+  keywords: [
+    "AI marketing agency",
+    "AI-powered marketing agency California",
+    "performance marketing agency",
+    "media buying agency",
+    "marketing agency Fresno Clovis",
+    "AI marketing automation",
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

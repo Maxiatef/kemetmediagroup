@@ -3,29 +3,35 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import ProcessCards from "@/components/ProcessCards";
-import ScrubText from "@/components/ScrubText";
-import { Reveal } from "@/components/motion";
+import ClosingCta from "@/components/ClosingCta";
+import Faq from "@/components/Faq";
+import { PhBadge } from "@/components/Placeholder";
+import { Reveal, WordReveal } from "@/components/motion";
 import { Arrow } from "@/components/ui";
 import TagChip from "@/components/TagChip";
 import { process, services } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Services" };
+export const metadata: Metadata = {
+  title: { absolute: "Marketing Services | Kemet Marketing Solutions" },
+  description: "AI-powered marketing strategy, media buying, creative, web, SEO and AI automation for businesses that want measurable growth.",
+};
 
 export default function ServicesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Expertise"
-        title="360° AI-powered marketing"
-        lead="We combine data, creativity and automation to deliver measurable marketing results, every service powered by AI and designed to optimize each stage of your marketing journey."
+        eyebrow="Services"
+        title="Marketing Services Powered by AI"
+        lead="Five services, one team. Pick the one you need now, or let us run your marketing from strategy to reporting."
       />
 
-      <section className="container-x grid gap-4 md:auto-rows-fr md:grid-cols-2">
+      <section className="container-x grid gap-4 md:auto-rows-fr md:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => (
           <Reveal key={s.slug} delay={(i % 2) * 0.1} className="h-full">
             <div className="group relative flex h-full flex-col rounded-[32px] bg-white p-2 ring-1 ring-line transition-shadow duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.08)]">
               <Link href={`/services/${s.slug}`} className="block">
-                <div className="relative aspect-[16/9] overflow-hidden rounded-[26px]">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[26px]">
+                  {s.imagePlaceholder && <PhBadge label="service image" />}
                   <Image
                     src={s.image}
                     alt=""
@@ -39,7 +45,7 @@ export default function ServicesPage() {
                 </div>
                 <div className="px-5 pt-5 sm:px-7 sm:pt-7">
                   <div className="flex items-start justify-between gap-6">
-                    <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.6rem,2.6vw,2.4rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
+                    <h2 className="font-[family-name:var(--font-display)] text-[clamp(1.5rem,2vw,2rem)] font-semibold leading-[1.05] tracking-[-0.035em]">
                       {s.title}
                     </h2>
                     <span className="grid size-12 shrink-0 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-45 group-hover:bg-accent">
@@ -50,8 +56,8 @@ export default function ServicesPage() {
                 </div>
               </Link>
               <div className="mt-auto flex flex-wrap content-start gap-2 px-5 pb-5 pt-6 sm:px-7 sm:pb-7">
-                {s.tags.map((t) => (
-                  <TagChip key={t} label={t} />
+                {s.included.map((t) => (
+                  <TagChip key={t.title} label={t.title} info={t.text} />
                 ))}
               </div>
             </div>
@@ -59,15 +65,20 @@ export default function ServicesPage() {
         ))}
       </section>
 
-      <section className="container-x pb-0 pt-28 sm:pt-40">
-        <p className="eyebrow mb-8">Powered by AI. Designed for growth.</p>
-        <ScrubText
-          className="scrub max-w-[44ch] text-[clamp(1.25rem,2vw,1.875rem)] leading-[1.45]"
-          text="AI-driven planning and optimization, full integration of digital and traditional channels, transparent reporting with live dashboards, and proven results across industries."
-        />
+      <div className="pt-28 sm:pt-36" />
+      <ProcessCards steps={process} title="How we work" />
+
+      <section className="container-x pb-28 sm:pb-36">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow mb-4">Common questions</p>
+            <WordReveal text="Everything you need to know." className="h2-sub max-w-[24ch]" />
+          </div>
+          <Faq />
+        </div>
       </section>
 
-      <ProcessCards steps={process} title="How we deliver" />
+      <ClosingCta />
     </>
   );
 }

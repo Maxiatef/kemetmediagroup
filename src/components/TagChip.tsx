@@ -35,11 +35,11 @@ export const tagInfo: Record<string, string> = {
 };
 
 /** A tag pill. Click it to open a small card explaining what the tag means. */
-export default function TagChip({ label }: { label: string }) {
+export default function TagChip({ label, info: infoProp }: { label: string; info?: string }) {
   const [pos, setPos] = useState<{ left: number; bottom: number } | null>(null);
   const ref = useRef<HTMLSpanElement>(null);
   const popRef = useRef<HTMLSpanElement>(null);
-  const info = tagInfo[label];
+  const info = infoProp ?? tagInfo[label];
   const open = pos !== null;
 
   useEffect(() => {

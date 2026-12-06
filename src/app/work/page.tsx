@@ -1,58 +1,36 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import PageHeader from "@/components/PageHeader";
 import StackingProjects from "@/components/StackingProjects";
-import ZoomReel from "@/components/ZoomReel";
-import { Reveal, WordReveal } from "@/components/motion";
-import { gallery, projects } from "@/lib/data";
+import WorkGrid from "@/components/WorkGrid";
+import ClosingCta from "@/components/ClosingCta";
+import { Ph } from "@/components/Placeholder";
+import { WordReveal } from "@/components/motion";
+import { projects } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Work" };
+export const metadata: Metadata = { title: "Our Work" };
 
 export default function WorkPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Portfolio"
-        title="Creative work with incredible people"
-        lead="We take a comprehensive approach to building brands, helping local companies enter the market and well-known brands expand their audience."
-      />
+      <PageHeader eyebrow="Work" title="Our Work" lead="Real clients, real numbers. Filter by service or industry." />
 
       <section className="container-x">
-        <p className="eyebrow">Case studies · ({projects.length})</p>
+        <p className="eyebrow">Featured case studies · ({projects.length})</p>
+        <p className="mt-3 text-[15px] text-mute">
+          <Ph>Fourth featured case study to choose</Ph> German Kitchen Studio is shown until it is picked.
+        </p>
         <StackingProjects items={projects} />
       </section>
 
-      <ZoomReel
-        images={gallery.map((g) => ({ src: g.image, name: g.name }))}
-        title="MORE WORK"
-        caption="Website design & development, graphic design, logo & branding, print & signage."
-      />
-
       <section className="container-x py-28 sm:py-36">
-        <div className="mb-14">
-          <p className="eyebrow mb-4">Recent work</p>
-          <WordReveal text="Websites, brands & more" className="h2-sub max-w-[24ch]" />
+        <div className="mb-10">
+          <p className="eyebrow mb-4">All projects</p>
+          <WordReveal text="Filter by service." className="h2-sub max-w-[24ch]" />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {gallery.map((g, i) => (
-            <Reveal key={g.name} delay={(i % 3) * 0.08} className="group">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] bg-[#e2e2df]">
-                <Image
-                  src={g.image}
-                  alt={g.name}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="mono object-cover group-hover:scale-105"
-                />
-              </div>
-              <div className="mt-4 flex items-baseline justify-between px-1">
-                <h3 className="font-[family-name:var(--font-display)] text-[1.25rem] font-semibold tracking-[-0.02em]">{g.name}</h3>
-                <span className="text-[14px] text-mute">{g.type}</span>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <WorkGrid />
       </section>
+
+      <ClosingCta />
     </>
   );
 }
